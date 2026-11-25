@@ -15,8 +15,10 @@
       <p>Kanban</p>
       </div>
   </div>
-  <div class="btn-newquote">Nueva cotizacion</div>
+  <a routerLink="/dashboard/cotizacion" class="btn-newquote">          <ng-icon name="lucideFileText" size="18"></ng-icon>
+     Nueva cotizacion</a>
 </div>
+
 @if (selectedVista === 'Tabla') {
 <div class="group-card-reports">
   <app-card-quotes-reports

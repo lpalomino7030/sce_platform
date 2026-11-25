@@ -11,6 +11,7 @@ import {QuotesPage} from './dashboard/quotes-page/quotes-page';
 import {Tenants} from './platform-dashboard/tenants/tenants';
 import {Reportes} from './platform-dashboard/reportes/reportes';
 import {TenantCrear} from './platform-dashboard/tenants/crear/tenantCrear';
+import {Cotizador} from './dashboard/cotizador/cotizador';
 
 export const routes: Routes = [ {
   path: 'login',
@@ -28,6 +29,10 @@ export const routes: Routes = [ {
       {
         path: 'cotizaciones',
         component: QuotesPage
+      },
+      {
+        path: 'cotizacion',
+        component: Cotizador
       }
     ]
   },

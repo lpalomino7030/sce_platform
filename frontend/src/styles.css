@@ -27,3 +27,7 @@ input[placeholder] {
 .pointer{
   cursor: pointer;
 }
+
+p{
+  margin: 0;
+}

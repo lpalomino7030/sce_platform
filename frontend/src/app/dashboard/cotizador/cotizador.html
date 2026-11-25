@@ -1,30 +1,39 @@
 <div>
   <div>
     <div>
-      <div>
-        <p>Nueva cotizacion</p>
-        <small>Registra una nueva cotizacion comercial</small>
+      <div class="quotes-tittle">
+        <p class="quotes-page-tittle">Nueva cotizacion</p>
+        <small class="quotes-page-description">Registra una nueva cotizacion comercial</small>
       </div>
-      <div>
-        <div>Guardar borrador</div>
-        <div>Vista previa</div>
-        <div>Generar cotizacion</div>
+      <div class="box-action-quotes">
+        <div class="btn-action btn-aliceblue">
+          <ng-icon name="lucideFileText" size="12"></ng-icon>
+          <p>Guardar borrador</p>
+        </div>
+        <div class="btn-action btn-aliceblue">
+          <ng-icon name="lucideEye" size="12"></ng-icon>
+          <p>vista previa</p>
+        </div>
+        <div class="btn-action btn-orange">
+          <ng-icon name="lucideEye" size="12"></ng-icon>
+          <p>Generar cotizacion</p>
+        </div>
       </div>
     </div>
     <div>
-      <div>
+      <div class="datos-cliente">
         <label for="codCotizacion">Codigo de cotizacion</label>
         <input type="text" name="codCotizacion" id="codCotizacion">
       </div>
-      <div>
+      <div class="datos-cliente">
         <label for="estado">Codigo de codigo</label>
         <input type="text" name="Estado" id="estado">
       </div>
-      <div>
+      <div class="datos-cliente">
         <label for="fecha">Fecha de cotizacion</label>
         <input type="date" name="fecha" id="fecha">
       </div>
-      <div>
+      <div class="datos-cliente">
         <label for="validez">Fecha de validez</label>
         <input type="date" name="fecha" id="validez">
       </div>
@@ -43,15 +52,15 @@
         </div>
       </div>
       <div>
-        <div>
+        <div class="datos-cliente">
           <label for="rucCliente">RUC / DNI *</label>
           <input type="text" name="ruc" id="rucCliente">
         </div>
-        <div>
+        <div class="datos-cliente">
           <label for="nombCliente">Razon social *</label>
           <input type="text" name="nombreCliente" id="nombCliente">
         </div>
-        <div>
+        <div class="datos-cliente">
           <label for="direccionCliente">Direccion</label>
           <input type="text" name="direccionCliente" id="direccionCliente" disabled>
         </div>
@@ -67,16 +76,24 @@
       </div>
 
       <div>
-        <div>Tipo de venta</div>
-        <div>
-          <input type="radio" name="contado" id="contado">
-          <input type="radio" name="credito" id="credito">
+        <div class="datos-cliente">
+          <label>Tipo de venta</label>
+          <div>
+            <input type="radio" name="contado" id="contado" placeholder="item">
+            <label for="contado">contado</label>
+            <input type="radio" name="credito" id="credito">
+            <label for="credito" >credito</label>
+          </div>
         </div>
-        <div>
+        <div class="datos-cliente">
           <label for="Moneda">Moneda</label>
+          <app-custom-dropdown [statuses]="misMonedas"
+                               [placeholder]="'Moneda'"
+                               (statusSelected)="onMonedaChange($event)" />
+
           <input type="number" name="moneda" id="moneda">
         </div>
-        <div>
+        <div class="datos-cliente">
           <label for="formPago">Forma de pago</label>
           <input type="number" name="formPago" id="formPago">
         </div>
@@ -89,8 +106,8 @@
   </div>
 
   <footer>
-    <div>Descargar IMG</div>
-    <div>Descargar PDF</div>
-    <div>PASAR A PEDIDO</div>
+    <div class="btn-action btn-aliceblue">Descargar IMG</div>
+    <div class="btn-action btn-aliceblue">Descargar PDF</div>
+    <div class="btn-action btn-orange">Pasar a pedido</div>
   </footer>
 </div>

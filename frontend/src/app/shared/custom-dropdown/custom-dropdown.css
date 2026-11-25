@@ -1,17 +1,15 @@
-/* Contenedor principal */
 .custom-dropdown {
   position: relative;
   display: inline-block;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Botón disparador (trigger) */
 .dropdown-trigger {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 10px;
+  padding: 4px 10px;
   font-size: 14px;
   font-weight: 500;
   color: #333333;
@@ -34,7 +32,6 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* Flecha indicador */
 .dropdown-trigger span {
   font-size: 12px;
   margin-left: 8px;
@@ -42,7 +39,6 @@
   transition: transform 0.2s ease;
 }
 
-/* Panel flotante de opciones */
 .dropdown-options {
   position: absolute;
   top: calc(100% + 4px);
@@ -61,7 +57,6 @@
   animation: fadeIn 0.15s ease-out;
 }
 
-/* Botón de cada opción */
 .dropdown-option {
   width: 100%;
   padding: 10px 14px;
@@ -83,7 +78,6 @@
   background-color: #e5e7eb;
 }
 
-/* Animación de entrada suave */
 @keyframes fadeIn {
   from {
     opacity: 0;
