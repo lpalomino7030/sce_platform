@@ -1,5 +1,6 @@
 import {Component, input} from '@angular/core';
 import {NgIcon} from '@ng-icons/core';
+import {Quote} from '../../model/quotes.model';
 
 
 @Component({
@@ -9,7 +10,11 @@ import {NgIcon} from '@ng-icons/core';
   styleUrl: './kanban-card-reports.css',
 })
 export class KanbanCardReports {
-titulo=input.required<string>();
-backgroundsColor=input<string>();
-  icono=input<string>();
+// titulo=input.required<string>();
+// backgroundsColor=input<string>();
+//   icono=input<string>();
+
+  titulo = input.required<string>();
+  quotes = input.required<Quote[]>();
+
 }

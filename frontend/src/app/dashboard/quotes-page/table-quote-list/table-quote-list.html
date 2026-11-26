@@ -34,7 +34,7 @@
       <p role="columnheader">Responsable</p>
       <p role="columnheader">Acciones</p>
     </div>
-    @for (quote of filteredQuotes; track quote.codigo){
+    @for  (quote of quotes(); track quote.codigo) {
     <div class="item-table-quotes" role="row">
       <input type="checkbox" name="" id="selectedItemQuotes">
       <a href="#">{{ quote.codigo}}</a>

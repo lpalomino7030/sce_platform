@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {CardQuotesReports} from './table-quote-list/card-quotes-reports/card-quotes-reports';
-import {TableQuoteList} from './table-quote-list/table-quote-list';
-import {KanbanQuoteList} from './kanban-quote-list/kanban-quote-list';
-import {NgIcon} from '@ng-icons/core';
+
+import { QuotesService } from './services/cotizaciones.service';
+import { TableQuoteList } from './table-quote-list/table-quote-list';
+import { KanbanQuoteList } from './kanban-quote-list/kanban-quote-list';
+import { CardQuotesReports } from './table-quote-list/card-quotes-reports/card-quotes-reports';
+import { NgIcon } from '@ng-icons/core';
+import { QuoteFilters } from './model/quotes.model';
+
+type ViewMode = 'Tabla' | 'Kanban';
+
 
 @Component({
   selector: 'app-quotes-page',
@@ -12,10 +18,62 @@ import {NgIcon} from '@ng-icons/core';
   styleUrl: './quotes-page.css',
 })
 export class QuotesPage {
-  selectedVista: String = 'Tabla';
-  modoVista :string[] =['Tabla', 'kanban'];
 
- onChangeVista(vista:String){
-   this.selectedVista = vista;
- }
+  private quotesService = inject(QuotesService);
+
+  selectedVista = signal<ViewMode>('Tabla');
+
+  quotes = this.quotesService.quotes;
+
+  onChangeVista(vista: ViewMode): void {
+    this.selectedVista.set(vista);
+  }
+
+  filters = signal<QuoteFilters>({
+    search: '',
+    status: '',
+    responsible: ''
+  });
+
+
+  filteredQuotes = computed(() => {
+
+    const filters = this.filters();
+
+    const search = filters.search.toLowerCase().trim();
+
+    return this.quotes().filter(quote => {
+
+      const matchesSearch =
+        quote.codigo.toLowerCase().includes(search) ||
+        quote.cliente.toLowerCase().includes(search) ||
+        quote.responsable.toLowerCase().includes(search);
+
+      const matchesStatus =
+        !filters.status ||
+        quote.estado === filters.status;
+
+      const matchesResponsible =
+        !filters.responsible ||
+        quote.responsable === filters.responsible;
+
+      return matchesSearch &&
+        matchesStatus &&
+        matchesResponsible;
+
+    });
+
+  });
+
+  onFiltersChange(filters: QuoteFilters): void {
+    this.filters.set(filters);
+  }
+
+  clearFilters(): void {
+    this.filters.set({
+      search: '',
+      status: '',
+      responsible: ''
+    });
+  }
 }
