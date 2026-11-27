@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+// import { RouterLink } from '@angular/router';
 import {NgIcon} from '@ng-icons/core';
 import {CustomDropdown} from '../../shared/custom-dropdown/custom-dropdown';
 
 @Component({
   selector: 'app-cotizador',
-  imports: [RouterLink, NgIcon, CustomDropdown],
+  imports: [ NgIcon, CustomDropdown],
   templateUrl: './cotizador.html',
   styleUrl: '../quotes-page/quotes-page.css',
 })

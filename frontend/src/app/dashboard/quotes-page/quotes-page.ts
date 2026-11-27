@@ -7,13 +7,11 @@ import { KanbanQuoteList } from './kanban-quote-list/kanban-quote-list';
 import { CardQuotesReports } from './table-quote-list/card-quotes-reports/card-quotes-reports';
 import { NgIcon } from '@ng-icons/core';
 import { QuoteFilters } from './model/quotes.model';
-
+import {FiltersHeader} from './filters-header/filters-header';
 type ViewMode = 'Tabla' | 'Kanban';
-
-
 @Component({
   selector: 'app-quotes-page',
-  imports: [RouterLink, CardQuotesReports, TableQuoteList, KanbanQuoteList,NgIcon],
+  imports: [RouterLink, CardQuotesReports, TableQuoteList, KanbanQuoteList,NgIcon, FiltersHeader],
   templateUrl: './quotes-page.html',
   styleUrl: './quotes-page.css',
 })
@@ -35,6 +33,25 @@ export class QuotesPage {
     responsible: ''
   });
 
+  availableStatuses = computed(() => {
+
+    const statuses = this.quotes().map(
+      quote => quote.estado
+    );
+
+    return [...new Set(statuses)];
+
+  });
+
+  availableResponsibles = computed(() => {
+
+    const responsibles = this.quotes().map(
+      quote => quote.responsable
+    );
+
+    return [...new Set(responsibles)];
+
+  });
 
   filteredQuotes = computed(() => {
 

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, input, output, signal, EventEmitter } from '@angular/core';
 import {NgIcon} from '@ng-icons/core';
 
 @Component({
@@ -7,31 +7,29 @@ import {NgIcon} from '@ng-icons/core';
   templateUrl: './custom-dropdown.html',
   styleUrl: './custom-dropdown.css',
 })
-export class CustomDropdown {
+export class CustomDropdown<T extends string = string> {
+  statuses = input<T[]>([]);
 
-// @Input: Recibe la lista de estados desde el componente padre
-  @Input() statuses: string[] = [];
+  placeholder = input('Todos');
 
-  // @Input opcional: Texto por defecto si no hay nada seleccionado
-  @Input() placeholder: string = 'Todos los estados';
+  selectedStatus = signal<T | ''>('');
 
-  // @Input opcional: Estado seleccionado actualmente
-  @Input() selectedStatus: string = '';
+  statusSelected = output<T>();
 
-  // @Output: Emite el estado seleccionado hacia el padre
-  @Output() statusSelected = new EventEmitter<string>();
-
-  showStatusDropdown = false;
+  showStatusDropdown = signal(false);
 
   toggleStatusDropdown(): void {
-    this.showStatusDropdown = !this.showStatusDropdown;
+    this.showStatusDropdown.update(value => !value);
   }
 
-  selectStatus(status: string): void {
-    this.selectedStatus = status;
-    this.showStatusDropdown = false;
+  selectStatus(status: T): void {
+    this.selectedStatus.set(status);
+    this.showStatusDropdown.set(false);
 
-    // Emitimos el valor hacia el componente padre
     this.statusSelected.emit(status);
+  }
+
+  reset(): void {
+    this.selectedStatus.set('');
   }
 }

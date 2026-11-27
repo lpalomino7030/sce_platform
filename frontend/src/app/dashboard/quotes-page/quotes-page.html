@@ -56,9 +56,20 @@
 
 
 </div>
-<app-table-quote-list/>
+<!--<app-table-quote-list/>-->
+}
+<app-filters-header
+  (filtersChange)="onFiltersChange($event)"
+/>
+
+@if (selectedVista() === 'Tabla') {
+<app-table-quote-list
+  [quotes]="filteredQuotes()"
+/>
 }
 
-@if (selectedVista === 'Kanban') {
-<app-kanban-quote-list />
+@if (selectedVista() === 'Kanban') {
+<app-kanban-quote-list
+  [quotes]="filteredQuotes()"
+/>
 }

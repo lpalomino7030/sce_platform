@@ -1,7 +1,15 @@
-import { Component } from '@angular/core';
-import {Quote} from '../model/quotes.model';
+import { Component, output, input } from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {CustomDropdown} from '../../../shared/custom-dropdown/custom-dropdown';
+import { QuoteFilters, QuoteStatus } from '../model/quotes.model';
+
+const QUOTE_STATUSES: QuoteStatus[] = [
+  'Borrador',
+  'Enviada',
+  'En negociación',
+  'Aceptada',
+  'Rechazada'
+];
 
 @Component({
   selector: 'app-filters-header',
@@ -10,49 +18,43 @@ import {CustomDropdown} from '../../../shared/custom-dropdown/custom-dropdown';
   styleUrl: './filters-header.css',
 })
 export class FiltersHeader {
-  searchText: string = '';
-  selectedStatus: string = '';
-  selectedResponsible: string = '';
 
-  misEstados = ['En negociación', 'Aprobada', 'Pendiente', 'Rechazada'];
-  misAuthors = ['María López', 'Juan Pérez', 'otros'];
+  statuses = input<string[]>([]);
+  responsibles = input<string[]>([]);
 
-  onStatusChange(estado: string): void {
-    this.selectedStatus = estado;
+  filtersChange = output<QuoteFilters>();
+
+
+  searchText = '';
+  selectedStatus: QuoteFilters['status'] = '';
+  selectedResponsible = '';
+
+  emitFilters(): void {
+    this.filtersChange.emit({
+      search: this.searchText,
+      status: this.selectedStatus,
+      responsible: this.selectedResponsible
+    });
+  }
+
+  onStatusChange(status: string): void {
+    const validStatus = QUOTE_STATUSES.find(
+      item => item === status
+    );
+
+    this.selectedStatus = validStatus ?? '';
+    this.emitFilters();
   }
 
   onAuthorsChange(author: string): void {
     this.selectedResponsible = author;
+    this.emitFilters();
   }
-
-  // get filteredQuotes() : Quote[]{
-  //   const search = this.searchText.toLowerCase().trim();
-  //
-  //   return this.quotes.filter(quote => {
-  //
-  //     const matchesSearch =
-  //       quote.codigo.toLowerCase().includes(search) ||
-  //       quote.cliente.toLowerCase().includes(search) ||
-  //       quote.responsable.toLowerCase().includes(search);
-  //
-  //     const matchesStatus =
-  //       !this.selectedStatus ||
-  //       quote.estado === this.selectedStatus;
-  //
-  //     const matchesResponsible =
-  //       !this.selectedResponsible ||
-  //       quote.responsable === this.selectedResponsible;
-  //
-  //     return matchesSearch && matchesStatus && matchesResponsible;
-  //
-  //   });
-  // }
 
   clearFilters(): void {
     this.searchText = '';
     this.selectedStatus = '';
     this.selectedResponsible = '';
+    this.emitFilters();
   }
-
-
 }

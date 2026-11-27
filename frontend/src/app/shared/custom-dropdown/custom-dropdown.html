@@ -5,14 +5,14 @@
     class="dropdown-trigger"
     (click)="toggleStatusDropdown()"
   >
-    {{ selectedStatus || placeholder }}
+    {{ selectedStatus() || placeholder() }}
     <ng-icon name="lucideChevronDown" size="18"></ng-icon>
   </button>
 
-  @if (showStatusDropdown) {
+  @if (showStatusDropdown()) {
   <div class="dropdown-options">
 
-    @for (status of statuses; track status) {
+    @for (status of statuses(); track status) {
     <button
       type="button"
       class="dropdown-option"
