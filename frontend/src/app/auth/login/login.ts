@@ -45,10 +45,10 @@ export class Login {
       .login(this.loginForm.getRawValue())
       .subscribe(response => {
 
-        console.log(
-          'Respuesta del servidor:',
-          response
-        );
+        // console.log(
+        //   'Respuesta del servidor:',
+        //   response
+        // );
 
         // Guardamos el contexto de la sesión
         this.authService.guardarContexto(

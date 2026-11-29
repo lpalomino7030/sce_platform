@@ -46,14 +46,20 @@ color: #bbbdc3;
   border: 1px solid rgb(187 189 195 / 0.90);
   color: #817f7f;
 }
-.btn-table-mode, .btn-newquote{
-  color: #fff;
-  background: #448866;
+.btn-table-mode,
+.btn-kanban-mode {
+  color: #333;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
-.btn-table-mode:hover, .btn-newquote:hover{
-  color: #fff;
-  background: #3e9752;
+
+.btn-table-mode.active,
+.btn-kanban-mode.active {
+  background: #ff8800;
+  color: white;
 }
+
 .btn-table-mode, .btn-kanban-mode{
   gap: 5px;
   font-weight: 500;

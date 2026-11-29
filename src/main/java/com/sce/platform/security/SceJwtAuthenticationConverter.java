@@ -1,8 +1,8 @@
 package com.sce.platform.security;
 
 
-import com.sce.platform.usuarios.enums.PlatformRole;
-import com.sce.platform.usuarios.enums.UsuarioTenantRole;
+import com.sce.platform.users.enums.PlatformRole;
+import com.sce.platform.users.enums.UsuarioTenantRole;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;

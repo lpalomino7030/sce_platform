@@ -1,7 +1,7 @@
 package com.sce.platform.auth.dto;
 
 
-import com.sce.platform.usuarios.enums.UsuarioTenantRole;
+import com.sce.platform.users.enums.UsuarioTenantRole;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

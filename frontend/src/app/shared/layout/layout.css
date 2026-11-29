@@ -44,8 +44,9 @@
 
 .main-content {
   min-width: 0;
-  padding: 2rem;
+  padding: 1rem;
   background: #f9fafb;
+
 }
 
 .logout{
@@ -68,10 +69,11 @@
 @media (max-width: 768px) {
   .dashboard {
     grid-template-columns: 1fr;
+    grid-template-rows: 4rem 1fr;
   }
  .sidebar {
    flex-direction: row;
-   max-height: 1.4rem;
+   height: 1.4rem;
    align-items: center;
    justify-content: space-between;
  }

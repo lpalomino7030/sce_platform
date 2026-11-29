@@ -1,18 +1,18 @@
 package com.sce.platform.auth.service;
 
 import com.sce.platform.auth.dto.*;
-import com.sce.platform.empresas.enums.TenantEstado;
+import com.sce.platform.residents.enums.TenantEstado;
 import com.sce.platform.security.AuthContext;
 import com.sce.platform.security.JwtService;
 import com.sce.platform.security.SelectionTokenService;
-import com.sce.platform.usuarios.entity.Usuario;
-import com.sce.platform.usuarios.entity.UsuarioPlataforma;
-import com.sce.platform.usuarios.enums.UsuarioEstado;
-import com.sce.platform.usuarios.entity.UsuarioTenant;
-import com.sce.platform.usuarios.enums.UsuarioTenantEstado;
-import com.sce.platform.usuarios.repository.UsuarioPlataformaRepository;
-import com.sce.platform.usuarios.repository.UsuarioRepository;
-import com.sce.platform.usuarios.repository.UsuarioTenantRepository;
+import com.sce.platform.users.entity.Usuario;
+import com.sce.platform.users.entity.UsuarioPlataforma;
+import com.sce.platform.users.enums.UsuarioEstado;
+import com.sce.platform.users.entity.UsuarioTenant;
+import com.sce.platform.users.enums.UsuarioTenantEstado;
+import com.sce.platform.users.repository.UsuarioPlataformaRepository;
+import com.sce.platform.users.repository.UsuarioRepository;
+import com.sce.platform.users.repository.UsuarioTenantRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

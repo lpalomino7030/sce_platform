@@ -2,16 +2,17 @@
 
   <div class="kanban-quote-panel-items">
 
-    @for (column of columns(); track column.titulo) {
+    @for (column of columns(); track column.titulo; let i = $index) {
 
     <app-kanban-card-reports
       class="card-container-kanban"
       [titulo]="column.titulo"
       [quotes]="column.quotes"
+      [icono]="column.icono[i]"
+      [style.background-color]="column.coloresFondo[i]"
     />
 
     }
-
   </div>
 
 </div>

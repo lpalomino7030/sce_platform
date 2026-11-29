@@ -19,6 +19,7 @@ export class QuotesPage {
 
   private quotesService = inject(QuotesService);
 
+
   selectedVista = signal<ViewMode>('Tabla');
 
   quotes = this.quotesService.quotes;
@@ -26,6 +27,7 @@ export class QuotesPage {
   onChangeVista(vista: ViewMode): void {
     this.selectedVista.set(vista);
   }
+
 
   filters = signal<QuoteFilters>({
     search: '',
@@ -56,7 +58,6 @@ export class QuotesPage {
   filteredQuotes = computed(() => {
 
     const filters = this.filters();
-
     const search = filters.search.toLowerCase().trim();
 
     return this.quotes().filter(quote => {
@@ -64,7 +65,8 @@ export class QuotesPage {
       const matchesSearch =
         quote.codigo.toLowerCase().includes(search) ||
         quote.cliente.toLowerCase().includes(search) ||
-        quote.responsable.toLowerCase().includes(search);
+        quote.responsable.toLowerCase().includes(search) ||
+        quote.estado.toLowerCase().includes(search);
 
       const matchesStatus =
         !filters.status ||
@@ -74,15 +76,19 @@ export class QuotesPage {
         !filters.responsible ||
         quote.responsable === filters.responsible;
 
-      return matchesSearch &&
+      return (
+        matchesSearch &&
         matchesStatus &&
-        matchesResponsible;
+        matchesResponsible
+      );
 
     });
 
   });
 
   onFiltersChange(filters: QuoteFilters): void {
+    console.log('Filtros recibidos:', filters);
+
     this.filters.set(filters);
   }
 

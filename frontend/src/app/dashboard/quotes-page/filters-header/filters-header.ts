@@ -3,14 +3,6 @@ import {FormsModule} from '@angular/forms';
 import {CustomDropdown} from '../../../shared/custom-dropdown/custom-dropdown';
 import { QuoteFilters, QuoteStatus } from '../model/quotes.model';
 
-const QUOTE_STATUSES: QuoteStatus[] = [
-  'Borrador',
-  'Enviada',
-  'En negociación',
-  'Aceptada',
-  'Rechazada'
-];
-
 @Component({
   selector: 'app-filters-header',
   imports: [FormsModule,CustomDropdown],
@@ -21,6 +13,7 @@ export class FiltersHeader {
 
   statuses = input<string[]>([]);
   responsibles = input<string[]>([]);
+
 
   filtersChange = output<QuoteFilters>();
 
@@ -38,15 +31,15 @@ export class FiltersHeader {
   }
 
   onStatusChange(status: string): void {
-    const validStatus = QUOTE_STATUSES.find(
-      item => item === status
-    );
+    console.log('Estado seleccionado:', status);
 
-    this.selectedStatus = validStatus ?? '';
+    this.selectedStatus = status as QuoteFilters['status'];
     this.emitFilters();
   }
 
   onAuthorsChange(author: string): void {
+    console.log('Responsable seleccionado:', author);
+
     this.selectedResponsible = author;
     this.emitFilters();
   }

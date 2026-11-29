@@ -10,11 +10,9 @@ import {Quote} from '../../model/quotes.model';
   styleUrl: './kanban-card-reports.css',
 })
 export class KanbanCardReports {
-// titulo=input.required<string>();
-// backgroundsColor=input<string>();
-//   icono=input<string>();
 
   titulo = input.required<string>();
   quotes = input.required<Quote[]>();
+  icono = input<string>();
 
 }

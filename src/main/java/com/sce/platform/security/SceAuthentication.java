@@ -1,7 +1,7 @@
 package com.sce.platform.security;
 
-import com.sce.platform.usuarios.enums.PlatformRole;
-import com.sce.platform.usuarios.enums.UsuarioTenantRole;
+import com.sce.platform.users.enums.PlatformRole;
+import com.sce.platform.users.enums.UsuarioTenantRole;
 
 import java.util.UUID;
 

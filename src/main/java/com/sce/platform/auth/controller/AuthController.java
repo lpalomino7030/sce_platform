@@ -3,8 +3,6 @@ package com.sce.platform.auth.controller;
 import com.sce.platform.auth.dto.*;
 import com.sce.platform.auth.service.AuthService;
 import com.sce.platform.security.SceAuthentication;
-import com.sce.platform.security.SelectionTokenService;
-import com.sce.platform.usuarios.repository.UsuarioRepository;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 

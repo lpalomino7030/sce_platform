@@ -1,34 +1,12 @@
 <div class="table-design-quotes">
-  <div class="filters-tools-table">
-    <div class="quote-filters-table">
-      <input class="input-filter-table" placeholder="Buscar por codigo, cliente o contacto" [(ngModel)]="searchText" type="text" name="searchText">
 
-      <app-custom-dropdown [statuses]="misEstados"
-      [placeholder]="'Estado'"
-      (statusSelected)="onStatusChange($event)" />
-
-      <div class="boxing-table"> <input type="date" name="fecha" id=""> </div>
-
-      <app-custom-dropdown [statuses]="misAuthors"
-                           [placeholder]="'Responsable'"
-                           (statusSelected)="onAuthorsChange($event)" />
-
-    </div>
-    <div class="clear-filters-table" (click)="clearFilters()">
-      <p>Limpiar filtros</p>
-    </div>
-    <div class="actions-filters-table">
-      <div class="boxing-table">Acciones</div>
-      <div class="boxing-table">Exportar</div>
-    </div>
-  </div>
   <div class="body-table-quotes">
     <div class="quote-head-table" role="row">
       <input type="checkbox" name="" id="">
       <p role="columnheader">Código</p>
       <p role="columnheader">Cliente</p>
       <p role="columnheader">Fecha emisión</p>
-      <p role="columnheader">Fecha Validez</p>
+      <p role="columnheader dateValidez">Fecha Validez</p>
       <p role="columnheader">Importe</p>
       <p role="columnheader">Estado</p>
       <p role="columnheader">Responsable</p>
@@ -43,7 +21,7 @@
         <small class="client-name">{{ quote.cliente }}</small>
       </div>
       <small>{{ quote.emision | date:'dd-MMM-yyyy' }}</small>
-      <small>{{ quote.validez | date:'dd-MMM-yyyy' }}</small>
+      <small class="dateValidez">{{ quote.validez | date:'dd-MMM-yyyy' }}</small>
       <small><strong> S/. {{ quote.importe.toFixed(2) }}</strong></small>
       <small>{{ quote.estado }}</small>
       <div class="author-item-table">

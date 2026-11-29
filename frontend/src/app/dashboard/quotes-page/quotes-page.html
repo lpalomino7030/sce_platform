@@ -6,20 +6,20 @@
 </div>
 <div class="mode-quotes-group">
   <div class="card-mode-quotes">
-    <div class="btn-table-mode" (click)="onChangeVista('Tabla')">
+    <div class="btn-table-mode" [class.active]="selectedVista() === 'Tabla'" (click)="onChangeVista('Tabla')">
       <ng-icon name="lucideTable2" size="18"></ng-icon>
       <p>Tabla</p>
       </div>
-    <div class="btn-kanban-mode" (click)="onChangeVista('Kanban')">
+    <div class="btn-kanban-mode" [class.active]="selectedVista() === 'Kanban'" (click)="onChangeVista('Kanban')">
       <ng-icon name="lucideSquareKanban" size="18"></ng-icon>
       <p>Kanban</p>
       </div>
   </div>
-  <a routerLink="/dashboard/cotizacion" class="btn-newquote">          <ng-icon name="lucideFileText" size="18"></ng-icon>
+  <a routerLink="/dashboard/cotizacion" class="btn-newquote btn-orange">          <ng-icon name="lucideFileText" size="18"></ng-icon>
      Nueva cotizacion</a>
 </div>
 
-@if (selectedVista === 'Tabla') {
+@if (selectedVista() === 'Tabla') {
 <div class="group-card-reports">
   <app-card-quotes-reports
     class="card-reports-item"
@@ -59,9 +59,10 @@
 <!--<app-table-quote-list/>-->
 }
 <app-filters-header
+  [statuses]="availableStatuses()"
+  [responsibles]="availableResponsibles()"
   (filtersChange)="onFiltersChange($event)"
 />
-
 @if (selectedVista() === 'Tabla') {
 <app-table-quote-list
   [quotes]="filteredQuotes()"
