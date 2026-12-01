@@ -1,9 +1,11 @@
 export type QuoteStatus =
-  | 'Borrador'
-  | 'Enviada'
-  | 'En negociación'
-  | 'Aceptada'
-  | 'Rechazada';
+   | 'DRAFT'
+   | 'SENT'
+   | 'ACCEPTED'
+   | 'REJECTED'
+   | 'NEGOTIATION'
+   | 'EXPIRED'
+   | 'CANCELED';
 
 export interface Quote {
   codigo: string;
