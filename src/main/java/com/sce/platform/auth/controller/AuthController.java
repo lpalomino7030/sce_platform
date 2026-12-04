@@ -2,7 +2,6 @@ package com.sce.platform.auth.controller;
 
 import com.sce.platform.auth.dto.*;
 import com.sce.platform.auth.service.AuthService;
-import com.sce.platform.security.SceAuthentication;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,13 +28,4 @@ public class AuthController {
         return authService.seleccionarTenant(request);
     }
 
-    @GetMapping("/prueba")
-    public String prueba(SceAuthentication authentication) {
-
-        return "usuarioId=" + authentication.usuarioId()
-                + ", context=" + authentication.context()
-                + ", tenantId=" + authentication.tenantId()
-                + ", tenantRole=" + authentication.tenantRole()
-                + ", platformRole=" + authentication.platformRole();
-    }
 }
