@@ -1,5 +1,4 @@
 package com.sce.platform.security;
-
 import com.sce.platform.users.enums.PlatformRole;
 import com.sce.platform.users.enums.UsuarioTenantRole;
 import io.jsonwebtoken.Jwts;
@@ -15,77 +14,46 @@ import java.util.UUID;
 
 @Service
 public class JwtService {
+private static final String ISSUER = "sce-platform";
+private final SecretKey secretKey;
+private final JwtProperties properties;
 
-    private final SecretKey secretKey;
-    private final JwtProperties properties;
+public JwtService(JwtProperties properties) {
+if (properties.secret() == null || properties.secret().isBlank()) {
+throw new IllegalStateException("JWT_SECRET no está configurado");}
+this.properties = properties;
+this.secretKey = Keys.hmacShaKeyFor(properties.secret().getBytes(StandardCharsets.UTF_8));}
 
-    public JwtService(JwtProperties properties) {
+public String generateTenantToken(UUID usuarioId, UUID tenantId, UsuarioTenantRole role) {
 
-        if (properties.secret() == null ||
-                properties.secret().isBlank()) {
-
-            throw new IllegalStateException(
-                    "JWT_SECRET no está configurado"
-            );
-        }
-
-        this.properties = properties;
-
-        this.secretKey = Keys.hmacShaKeyFor(
-                properties.secret()
-                        .getBytes(StandardCharsets.UTF_8)
-        );
-    }
-
-    public String generateTenantToken(
-            UUID usuarioId,
-            UUID tenantId,
-            UsuarioTenantRole role
-    ) {
-
-        Instant ahora = Instant.now();
-
-        return Jwts.builder()
-                .subject(usuarioId.toString())
-                .issuer("sce-platform")
-                .issuedAt(Date.from(ahora))
-                .expiration(
-                        Date.from(
-                                ahora.plus(
-                                        properties.expirationMinutes(),
-                                        ChronoUnit.MINUTES
-                                )
-                        )
-                )
-                .claim("context", "TENANT")
-                .claim("tenantId", tenantId.toString())
-                .claim("tenantRole", role.name())
-                .signWith(secretKey, Jwts.SIG.HS512)
-                .compact();
-    }
-
-    public String generatePlatformToken(
-            UUID usuarioId,
-            PlatformRole role
-    ) {
-
-        Instant ahora = Instant.now();
-
-        return Jwts.builder()
-                .subject(usuarioId.toString())
-                .issuer("sce-platform")
-                .issuedAt(Date.from(ahora))
-                .expiration(
-                        Date.from(
-                                ahora.plus(
-                                        properties.expirationMinutes(),
-                                        ChronoUnit.MINUTES
-                                )
-                        )
-                )
-                .claim("context", "PLATFORM")
-                .claim("platformRole", role.name())
-                .signWith(secretKey, Jwts.SIG.HS512)
-                .compact();
-    }
+Instant ahora = Instant.now();
+return Jwts.builder()
+.subject(usuarioId.toString())
+.issuer(ISSUER)
+.issuedAt(Date.from(ahora))
+.expiration(
+Date.from(
+ahora.plus(properties.expirationMinutes(), ChronoUnit.MINUTES)))
+.claim("context", AuthContext.TENANT.name())
+.claim("tenantId", tenantId.toString())
+.claim("tenantRole", role.name())
+.signWith(secretKey, Jwts.SIG.HS512)
+.compact();
 }
+
+public String generatePlatformToken(
+UUID usuarioId,
+PlatformRole role
+) {
+
+Instant ahora = Instant.now();
+
+return Jwts.builder()
+.subject(usuarioId.toString())
+.issuer(ISSUER)
+.issuedAt(Date.from(ahora))
+.expiration(Date.from(ahora.plus(properties.expirationMinutes(), ChronoUnit.MINUTES)))
+.claim("context", AuthContext.PLATFORM.name())
+.claim("platformRole", role.name())
+.signWith(secretKey, Jwts.SIG.HS512)
+.compact();}}

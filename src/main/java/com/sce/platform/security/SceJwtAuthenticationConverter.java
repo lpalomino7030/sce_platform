@@ -13,69 +13,29 @@ import java.util.UUID;
 
 @Component
 public class SceJwtAuthenticationConverter  implements Converter<Jwt, SceAuthenticationToken> {
+@Override
+public SceAuthenticationToken convert(Jwt jwt) {
 
-    @Override
-    public SceAuthenticationToken convert(Jwt jwt) {
+UUID usuarioId = UUID.fromString(jwt.getSubject());
 
-        UUID usuarioId =
-                UUID.fromString(jwt.getSubject());
+AuthContext context = AuthContext.valueOf(jwt.getClaimAsString("context"));
 
-        AuthContext context =
-                AuthContext.valueOf(
-                        jwt.getClaimAsString("context")
-                );
+if (context == AuthContext.PLATFORM) {
+PlatformRole role = PlatformRole.valueOf(jwt.getClaimAsString("platformRole"));
 
-        if (context == AuthContext.PLATFORM) {
+SceAuthentication authentication = SceAuthentication.platform(usuarioId, role);
 
-            PlatformRole role =
-                    PlatformRole.valueOf(
-                            jwt.getClaimAsString("platformRole")
-                    );
+var authorities = List.of(new SimpleGrantedAuthority("ROLE_PLATFORM_" + role.name()));
 
-            SceAuthentication authentication =
-                    SceAuthentication.platform(
-                            usuarioId,
-                            role
-                    );
-
-            var authorities = List.of(
-                    new SimpleGrantedAuthority(
-                            "ROLE_PLATFORM_" + role.name()
-                    )
-            );
-
-            return new SceAuthenticationToken(
-                    authentication,
-                    authorities
-            );
-        }
-
-        UUID tenantId =
-                UUID.fromString(
-                        jwt.getClaimAsString("tenantId")
-                );
-
-        UsuarioTenantRole role =
-                UsuarioTenantRole.valueOf(
-                        jwt.getClaimAsString("tenantRole")
-                );
-
-        SceAuthentication authentication =
-                SceAuthentication.tenant(
-                        usuarioId,
-                        tenantId,
-                        role
-                );
-
-        var authorities = List.of(
-                new SimpleGrantedAuthority(
-                        "ROLE_" + role.name()
-                )
-        );
-
-        return new SceAuthenticationToken(
-                authentication,
-                authorities
-        );
-    }
+return new SceAuthenticationToken(authentication, authorities);
 }
+
+UUID tenantId = UUID.fromString(jwt.getClaimAsString("tenantId"));
+
+UsuarioTenantRole role = UsuarioTenantRole.valueOf(jwt.getClaimAsString("tenantRole"));
+
+SceAuthentication authentication = SceAuthentication.tenant(usuarioId, tenantId, role);
+
+var authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+
+return new SceAuthenticationToken(authentication, authorities);}}
