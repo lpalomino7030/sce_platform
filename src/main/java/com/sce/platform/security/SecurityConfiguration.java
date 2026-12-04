@@ -7,6 +7,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -29,44 +31,32 @@ public class SecurityConfiguration {
 
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain securityFilterChain(
+         HttpSecurity http,
+         SceJwtAuthenticationConverter jwtConverter) throws Exception {
 
-        http
-                .csrf(csrf -> csrf.disable()).cors(Customizer.withDefaults())
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/actuator/health",
-                                "/api/auth/login",
-                                "/api/auth/seleccionar"
-                        ).permitAll()
-
-                        .requestMatchers("/api/platform/**",  "/api/tenants",
-                             "/api/tenants/**")
-                        .hasAnyRole(
-                                "PLATFORM_ADMIN",
-                                "PLATFORM_SUPPORT",
-                                "PLATFORM_BILLING"
-                        )
-
-                        .requestMatchers("/api/**")
-                        .authenticated()
-                ).oauth2ResourceServer(oauth2 ->
-                        oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(
-                             new SceJwtAuthenticationConverter()
-                        ))
-                );
-
-        return http.build();
+        return http
+             .csrf(AbstractHttpConfigurer::disable)
+             .cors(Customizer.withDefaults())
+             // Importante para APIs con JWT: no guardar estado ni cookies de sesión
+             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+             .authorizeHttpRequests(auth -> auth
+                  .requestMatchers("/actuator/health", "/api/auth/login", "/api/auth/seleccionar").permitAll()
+                  .requestMatchers("/api/platform/**", "/api/tenants", "/api/tenants/**")
+                  .hasAnyRole("PLATFORM_ADMIN", "PLATFORM_SUPPORT", "PLATFORM_BILLING")
+                  .requestMatchers("/api/**").authenticated()
+             )
+             .oauth2ResourceServer(oauth2 -> oauth2
+                  .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter))
+             )
+             .build();
     }
 
     @Bean
     public JwtDecoder jwtDecoder(JwtProperties properties) {
-
-        SecretKey key = Keys.hmacShaKeyFor(
-                properties.secret().getBytes(StandardCharsets.UTF_8)
-        );
-
-        return NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS512).build();
+        SecretKey key = Keys.hmacShaKeyFor(properties.secret().getBytes(StandardCharsets.UTF_8));
+        return NimbusJwtDecoder.withSecretKey(key)
+             .macAlgorithm(MacAlgorithm.HS512)
+             .build();
     }
 }

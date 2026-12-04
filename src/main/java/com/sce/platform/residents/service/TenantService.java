@@ -1,11 +1,13 @@
 package com.sce.platform.residents.service;
 
+import com.sce.platform.residents.dto.CrearTenantResponse;
 import com.sce.platform.residents.dto.OwnerInicialRequest;
 import com.sce.platform.residents.dto.TenantRequest;
 import com.sce.platform.residents.dto.TenantResponse;
 import com.sce.platform.residents.entity.Tenant;
 import com.sce.platform.residents.enums.TenantEstado;
 import com.sce.platform.residents.repository.TenantRepository;
+import com.sce.platform.security.PasswordGenerator;
 import com.sce.platform.users.dto.UsuarioRequest;
 import com.sce.platform.users.entity.Usuario;
 import com.sce.platform.users.entity.UsuarioTenant;
@@ -14,12 +16,12 @@ import com.sce.platform.users.enums.UsuarioTenantRole;
 import com.sce.platform.users.repository.UsuarioTenantRepository;
 import com.sce.platform.users.service.UsuarioService;
 import com.sce.platform.users.service.UsuarioTenantService;
-import org.springframework.transaction.annotation.Transactional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.sce.platform.residents.dto.CrearTenantResponse;
-import com.sce.platform.security.PasswordGenerator;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class TenantService {
     private final UsuarioTenantRepository usuarioTenantRepository;
     private final TenantRepository tenantRepository;
@@ -27,22 +29,6 @@ public class TenantService {
     private final UsuarioService usuarioService;
     private final SlugGenerator slugGenerator;
     private final PasswordGenerator passwordGenerator;
-
-    public TenantService(
-         UsuarioTenantRepository usuarioTenantRepository,
-         UsuarioService usuarioService,
-         TenantRepository tenantRepository,
-         SlugGenerator slugGenerator,
-         UsuarioTenantService usuarioTenantService,
-         PasswordGenerator passwordGenerator
-    ) {
-        this.tenantRepository = tenantRepository;
-        this.slugGenerator = slugGenerator;
-        this.usuarioTenantService = usuarioTenantService;
-        this.usuarioService = usuarioService;
-        this.usuarioTenantRepository = usuarioTenantRepository;
-        this.passwordGenerator = passwordGenerator;
-    }
 
     @Transactional
     public CrearTenantResponse crear(TenantRequest request) {
