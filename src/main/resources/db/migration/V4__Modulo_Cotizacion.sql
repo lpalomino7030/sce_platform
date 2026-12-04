@@ -333,20 +333,20 @@ CREATE TABLE cotizacion_secuencias (
        CHECK (ultimo_numero >= 0)
 );
 
-
-INSERT INTO cotizacion_secuencias (
-    tenant_id,
-    ultimo_numero
-)
-VALUES (
-           :tenantId,
-           1
-       )
-    ON CONFLICT (tenant_id)
-DO UPDATE SET
-    ultimo_numero = cotizacion_secuencias.ultimo_numero + 1
-           RETURNING ultimo_numero;
-
+--
+-- INSERT INTO cotizacion_secuencias (
+--     tenant_id,
+--     ultimo_numero
+-- )
+-- VALUES (
+--            :tenantId,
+--            1
+--        )
+--     ON CONFLICT (tenant_id)
+-- DO UPDATE SET
+--     ultimo_numero = cotizacion_secuencias.ultimo_numero + 1
+--            RETURNING ultimo_numero;
+--
 -- NOMB String codigo = String.format("COT-%06d", numero);
 
 -- =====================================================
