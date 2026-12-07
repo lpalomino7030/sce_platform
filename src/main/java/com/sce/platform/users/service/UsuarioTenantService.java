@@ -14,12 +14,14 @@ import com.sce.platform.users.enums.UsuarioTenantRole;
 import com.sce.platform.users.repository.UsuarioPlataformaRepository;
 import com.sce.platform.users.repository.UsuarioRepository;
 import com.sce.platform.users.repository.UsuarioTenantRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class UsuarioTenantService {
 
     private final PasswordGenerator passwordGenerator;
@@ -32,25 +34,6 @@ public class UsuarioTenantService {
     private static final int MAX_TENANTS_POR_USUARIO = 2;
     private final CodigoSceGenerator codigoSceGenerator;
 
-    public UsuarioTenantService(
-         UsuarioPlataformaRepository usuarioPlataformaRepository,
-         PasswordEncoder passwordEncoder,
-         PasswordGenerator passwordGenerator,
-         CodigoSceGenerator codigoSceGenerator,
-         TenantRepository tenantRepository,
-         UsuarioRepository usuarioRepository,
-         UsuarioTenantRepository usuarioTenantRepository,
-         IdentifierGenerator identifierGenerator
-    ) {
-        this.usuarioTenantRepository = usuarioTenantRepository;
-        this.identifierGenerator = identifierGenerator;
-        this.passwordEncoder = passwordEncoder;
-        this.passwordGenerator = passwordGenerator;
-        this.codigoSceGenerator = codigoSceGenerator;
-        this.usuarioRepository = usuarioRepository;
-        this.tenantRepository = tenantRepository;
-        this.usuarioPlataformaRepository = usuarioPlataformaRepository;
-    }
     @Transactional
     public UsuarioTenant asociar(
             Tenant tenant,
