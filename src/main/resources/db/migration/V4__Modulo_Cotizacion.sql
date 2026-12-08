@@ -64,16 +64,7 @@ CREATE TABLE cotizaciones (
       fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
       fecha_actualizacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-      CHECK (descuento <= subtotal)
-
-      CONSTRAINT CK_cotizacion_moneda
-      CHECK (
-      moneda IN (
-      'PEN',
-      'USD',
-      'EUR'
-      )
-      )
+      CHECK (descuento <= subtotal),
 
       CONSTRAINT fk_cotizaciones_tenant
           FOREIGN KEY (tenant_id)
@@ -102,13 +93,23 @@ CREATE TABLE cotizaciones (
                   )
               ),
 
+      CONSTRAINT CK_cotizacion_moneda
+          CHECK (
+              moneda IN (
+                         'PEN',
+                         'USD',
+                         'EUR'
+                  )
+              ),
+
       CONSTRAINT ck_cotizaciones_importes
           CHECK (
               subtotal >= 0
                   AND descuento >= 0
                   AND impuesto >= 0
                   AND total >= 0
-              )
+              ),
+
               CONSTRAINT ck_cotizaciones_fechas
               CHECK (
               fecha_vencimiento IS NULL

@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.sce</groupId>
-	<artifactId>sce-platfomr</artifactId>
+	<artifactId>sce-platform</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>sce-platfomr</name>
 	<description>SCE Platform - Sistema de Cotización Empresarial</description>
