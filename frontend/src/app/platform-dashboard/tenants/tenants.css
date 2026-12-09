@@ -3,6 +3,9 @@
   height: 30px;
   width: 30px;
   padding: 2px;
+  display: flex;
+  align-items:center;
+  justify-content: center;
   border-radius: 50%;
   background: #efecec;
   border: 1px solid #e6e6e6;
@@ -78,4 +81,13 @@ color: #817f7f;
 .label-validacion{
   color: #ff6a00;
   font-size: 12px;
+}
+
+
+/*diseño de listado e interfaz */
+
+.tenant-title-page{
+  display: flex;
+  height: 2.4rem;
+
 }

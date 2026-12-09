@@ -3,10 +3,12 @@ import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TenantService} from '../../services/tenants';
 import {CrearTenantResponse} from '../../models/crear-tenant-response';
 import {TenantRequest} from '../../models/Tenant-Request';
+import {RouterLink} from '@angular/router';
+import {NgIcon} from '@ng-icons/core';
 
 @Component({
   selector: 'app-tenant-crear',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink, NgIcon],
   templateUrl: './crear.html',
   styleUrl: './crear.css',
 })

@@ -8,7 +8,7 @@ const MOCK_QUOTES: Quote[] = [
     emision: '2026-11-20',
     validez: '2026-12-20',
     importe: 2450,
-    estado: 'En negociación',
+    estado: 'ACCEPTED',
     responsable: 'Juan Pérez'
   },
   {
@@ -17,7 +17,7 @@ const MOCK_QUOTES: Quote[] = [
     emision: '2026-11-21',
     validez: '2026-12-21',
     importe: 3800,
-    estado: 'Aceptada',
+    estado: 'ACCEPTED',
     responsable: 'María López'
   },
   {
@@ -26,7 +26,7 @@ const MOCK_QUOTES: Quote[] = [
     emision: '2026-11-22',
     validez: '2026-12-22',
     importe: 1200,
-    estado: 'Borrador',
+    estado: 'ACCEPTED',
     responsable: 'Juan Pérez'
   },
   {
@@ -35,7 +35,7 @@ const MOCK_QUOTES: Quote[] = [
     emision: '2026-11-23',
     validez: '2026-12-23',
     importe: 5600,
-    estado: 'Enviada',
+    estado: 'ACCEPTED',
     responsable: 'María López'
   },
   {
@@ -44,7 +44,7 @@ const MOCK_QUOTES: Quote[] = [
     emision: '2026-11-24',
     validez: '2026-12-24',
     importe: 1800,
-    estado: 'Rechazada',
+    estado: 'ACCEPTED',
     responsable: 'Juan Pérez'
   }
 ];

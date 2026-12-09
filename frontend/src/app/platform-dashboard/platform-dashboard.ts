@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Tenants} from './tenants/tenants';
 import { Layout, MenuItem } from '../shared/layout/layout';
 
 @Component({

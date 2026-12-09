@@ -8,7 +8,7 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { provideIcons } from '@ng-icons/core';
 import {
   lucideFileText,
-  lucideSend,
+  lucideSend,lucideX,
   lucideHandshake,lucideTable2,lucideSquareKanban,lucideChevronDown,lucideHandCoins,lucideEye,lucideCopy,
   lucideEllipsisVertical,lucideBuilding2,lucideCalendar,lucideCircleX,lucidePlus,lucideCircleCheckBig
 
@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideIcons({
       lucideFileText,
-      lucideSend,
+      lucideSend,lucideX,
       lucideHandshake,lucideTable2,lucideSquareKanban,lucideChevronDown,lucideHandCoins,lucideEye,lucideCopy,
       lucideEllipsisVertical,lucideBuilding2,lucideCalendar,lucideCircleX,lucidePlus,lucideCircleCheckBig
     }),

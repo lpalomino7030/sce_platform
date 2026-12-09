@@ -9,13 +9,10 @@
         <p>Crear Nuevo Tenant</p>
         <small>Completa la informacion de la impresa y nombre de propietario para registrar un nuevo tenant en la plataforma.</small>
       </div>
-      <button
-        type="button"
-        class="btn-cerrar-modalTenants"
-        (click)="cerrarModal()"
-        aria-label="Cerrar modal">
-        ×
-      </button>
+      <a  routerLink="empresas"
+        class="btn-cerrar-crear-empresa">
+        <ng-icon name="lucideX" size="18"></ng-icon>
+      </a>
     </div>
 
     <form class="tenantForm" [formGroup]="formulario" (ngSubmit)="guardarTenant()">

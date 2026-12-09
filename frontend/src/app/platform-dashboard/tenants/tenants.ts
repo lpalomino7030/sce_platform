@@ -8,11 +8,12 @@ import {
 import { CrearTenantResponse } from '../models/crear-tenant-response';
 import {TenantService} from '../services/tenants';
 import {TenantRequest} from '../models/Tenant-Request';
+import {RouterLink} from '@angular/router';
 
 
 @Component({
   selector: 'app-tenants',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './tenants.html',
   styleUrl: './tenants.css',
 })
