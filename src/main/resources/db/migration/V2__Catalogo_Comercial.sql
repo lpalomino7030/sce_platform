@@ -11,7 +11,8 @@ CREATE TABLE productos (
                            codigo VARCHAR(50),
                            nombre VARCHAR(150) NOT NULL,
                            descripcion VARCHAR(250),
-                           unidad_medida VARCHAR(10) NOT NULL,
+--    unidad_medida VARCHAR(10) NOT NULL,
+                           peso_unitario NUMERIC(12, 4) null,
 
                            estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
 
