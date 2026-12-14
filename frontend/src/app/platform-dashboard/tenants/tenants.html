@@ -1,9 +1,114 @@
+<!-- Listado y formulario de edición de tenants. -->
+<section class="tenants-page">
+  <header class="tenants-header">
+    <div>
+      <h1>Tenants registrados</h1>
+      <p>Administra las empresas registradas en la plataforma.</p>
+    </div>
+    <a class="tenant-primary-action" routerLink="/platform/empresas/crear">
+      Crear tenant
+    </a>
+  </header>
 
-<div class="tenants-page">
-  <div class="tenant-title-page">
-    <p>Tenant Registrados</p>
+  @if (mensajeExito) {
+    <p class="tenant-feedback success" role="status">{{ mensajeExito }}</p>
+  }
+  @if (errorMensaje) {
+    <p class="tenant-feedback error" role="alert">{{ errorMensaje }}</p>
+  }
 
-    <a href='/empresas/crear'>Crear Tenant</a>
-  </div>
+  @if (tenantEditando) {
+    <section class="tenant-edit-panel" aria-labelledby="tenant-edit-title">
+      <div class="tenant-panel-heading">
+        <div>
+          <h2 id="tenant-edit-title">Editar tenant</h2>
+          <p>Actualiza los datos generales de {{ tenantEditando.nombre }}.</p>
+        </div>
+        <button type="button" class="tenant-secondary-action" (click)="cancelarEdicion()">
+          Cancelar
+        </button>
+      </div>
 
-</div>
+      <form [formGroup]="formulario" (ngSubmit)="guardarCambios()">
+        <div class="tenant-form-grid">
+          <label>
+            Nombre
+            <input type="text" formControlName="nombre" maxlength="150" />
+            @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+              <small>Ingresa un nombre (máximo 150 caracteres).</small>
+            }
+          </label>
+          <label>
+            Razón social
+            <input type="text" formControlName="razonSocial" maxlength="200" />
+            @if (formulario.controls.razonSocial.touched && formulario.controls.razonSocial.invalid) {
+              <small>Ingresa una razón social (máximo 200 caracteres).</small>
+            }
+          </label>
+          <label>
+            RUC
+            <input type="text" formControlName="ruc" maxlength="11" inputmode="numeric" />
+            @if (formulario.controls.ruc.touched && formulario.controls.ruc.invalid) {
+              <small>El RUC debe contener exactamente 11 dígitos.</small>
+            }
+          </label>
+        </div>
+        <button class="tenant-primary-action" type="submit" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+      </form>
+    </section>
+  }
+
+  <section class="tenant-list-panel" aria-label="Listado de tenants">
+    @if (cargando) {
+      <p class="tenant-empty-state">Cargando tenants...</p>
+    } @else if (tenants.length === 0) {
+      <p class="tenant-empty-state">No hay tenants registrados para mostrar.</p>
+    } @else {
+      <div class="tenant-table-wrap">
+        <table class="tenant-table">
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>Razón social</th>
+              <th>RUC</th>
+              <th>Slug</th>
+              <th>Estado</th>
+              <th><span class="visually-hidden">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tenant of tenants; track tenant.id) {
+              <tr>
+                <td data-label="Empresa">{{ tenant.nombre }}</td>
+                <td data-label="Razón social">{{ tenant.razonSocial }}</td>
+                <td data-label="RUC">{{ tenant.ruc }}</td>
+                <td data-label="Slug">{{ tenant.slug }}</td>
+                <td data-label="Estado">
+                  <span class="tenant-status" [class.suspended]="tenant.estado === 'SUSPENDED'">
+                    {{ tenant.estado === 'ACTIVE' ? 'Activo' : 'Suspendido' }}
+                  </span>
+                </td>
+                <td class="tenant-actions" data-label="Acciones">
+                  <button
+                    type="button"
+                    class="tenant-text-action"
+                    (click)="editarTenant(tenant)">
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="tenant-text-action danger"
+                    (click)="desactivarTenant(tenant)">
+                    Desactivar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>

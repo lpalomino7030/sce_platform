@@ -1,88 +1,146 @@
-import { Component,output,inject } from '@angular/core';
-import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators
-} from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import { CrearTenantResponse } from '../models/crear-tenant-response';
-import {TenantService} from '../services/tenants';
-import {TenantRequest} from '../models/Tenant-Request';
+import { TenantResponse } from '../models/tenant-response';
+import { TenantUpdateRequest } from '../models/tenant-update-request';
+import { TenantService } from '../services/tenants';
 
-
+// Muestra y administra los tenants disponibles para la plataforma.
 @Component({
   selector: 'app-tenants',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './tenants.html',
   styleUrl: './tenants.css',
 })
-export class Tenants {
+export class Tenants implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly tenantService = inject(TenantService);
 
-  private fb = inject(FormBuilder);
-  private tenantService = inject(TenantService);
-
-  cerrar = output<void>();
-
+  tenants: TenantResponse[] = [];
+  tenantEditando: TenantResponse | null = null;
   cargando = false;
+  guardando = false;
   errorMensaje = '';
-  respuestaCreacion: CrearTenantResponse | null = null;
+  mensajeExito = '';
 
   formulario = this.fb.nonNullable.group({
-    nombre: ['', Validators.required],
-    razonSocial: ['', Validators.required],
-    ruc: [
-      '',
-      [
-        Validators.required,
-        Validators.pattern(/^\d{11}$/)
-      ]
-    ],
-    nombreUsuario: ['', Validators.required],
-    correo: ['', [Validators.required, Validators.email]],
-    nombres: ['', Validators.required],
-    apellidos: ['', Validators.required]
+    nombre: ['', [Validators.required, Validators.maxLength(150)]],
+    razonSocial: ['', [Validators.required, Validators.maxLength(200)]],
+    ruc: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
   });
 
-  cerrarModal(): void {
-    this.cerrar.emit();
+  // Carga el listado al entrar a la pantalla.
+  ngOnInit(): void {
+    this.cargarTenants();
   }
 
-  guardarTenant(): void {
+  // Consulta los tenants activos y visibles en el API.
+  cargarTenants(): void {
+    this.cargando = true;
+    this.errorMensaje = '';
+
+    this.tenantService.listarTenants().subscribe({
+      next: (tenants) => {
+        this.tenants = tenants;
+        this.cargando = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        this.errorMensaje = this.obtenerMensajeError(
+          error,
+          'No se pudo cargar el listado de tenants.'
+        );
+        this.cargando = false;
+      },
+    });
+  }
+
+  // Prepara el formulario con los datos del tenant seleccionado.
+  editarTenant(tenant: TenantResponse): void {
+    this.tenantEditando = tenant;
+    this.mensajeExito = '';
+    this.errorMensaje = '';
+    this.formulario.setValue({
+      nombre: tenant.nombre,
+      razonSocial: tenant.razonSocial,
+      ruc: tenant.ruc,
+    });
+  }
+
+  // Descarta los cambios que aún no se han guardado.
+  cancelarEdicion(): void {
+    this.tenantEditando = null;
+    this.formulario.reset();
+    this.errorMensaje = '';
+  }
+
+  // Valida y guarda los cambios del tenant seleccionado.
+  guardarCambios(): void {
+    if (!this.tenantEditando) {
+      return;
+    }
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
     }
 
-    const valores = this.formulario.getRawValue();
-
-    const request: TenantRequest = {
-      nombre: valores.nombre,
-      razonSocial: valores.razonSocial,
-      ruc: valores.ruc,
-      usuario: {
-        nombreUsuario: valores.nombreUsuario,
-        correo: valores.correo,
-        nombres: valores.nombres,
-        apellidos: valores.apellidos
-      }
-    };
-
-    this.cargando = true;
+    const request: TenantUpdateRequest = this.formulario.getRawValue();
+    this.guardando = true;
     this.errorMensaje = '';
+    this.mensajeExito = '';
 
-    this.tenantService.crearTenant(request).subscribe({
-      next: (response) => {
-        this.respuestaCreacion = response;
-        this.cargando = false;
+    this.tenantService.actualizarTenant(this.tenantEditando.id, request).subscribe({
+      next: (tenantActualizado) => {
+        this.tenants = this.tenants.map((tenant) =>
+          tenant.id === tenantActualizado.id ? tenantActualizado : tenant
+        );
+        this.tenantEditando = null;
+        this.formulario.reset();
+        this.guardando = false;
+        this.mensajeExito = 'Los datos del tenant se actualizaron correctamente.';
       },
-      error: (error) => {
-        this.cargando = false;
-
-        this.errorMensaje =
-          error.error?.message ??
-          'No se pudo crear la empresa. Verifica los datos e inténtalo nuevamente.';
-      }
+      error: (error: HttpErrorResponse) => {
+        this.errorMensaje = this.obtenerMensajeError(
+          error,
+          'No se pudieron guardar los cambios del tenant.'
+        );
+        this.guardando = false;
+      },
     });
   }
 
+  // Confirma la baja lógica y retira el tenant del listado visible.
+  desactivarTenant(tenant: TenantResponse): void {
+    const confirmado = window.confirm(
+      `¿Deseas desactivar el tenant "${tenant.nombre}"?`
+    );
+    if (!confirmado) {
+      return;
+    }
+
+    this.errorMensaje = '';
+    this.mensajeExito = '';
+    this.tenantService.desactivarTenant(tenant.id).subscribe({
+      next: () => {
+        this.tenants = this.tenants.filter((item) => item.id !== tenant.id);
+        if (this.tenantEditando?.id === tenant.id) {
+          this.cancelarEdicion();
+        }
+        this.mensajeExito = 'El tenant se desactivó correctamente.';
+      },
+      error: (error: HttpErrorResponse) => {
+        this.errorMensaje = this.obtenerMensajeError(
+          error,
+          'No se pudo desactivar el tenant.'
+        );
+      },
+    });
+  }
+
+  // Devuelve el mensaje del API o un texto seguro para mostrar al usuario.
+  private obtenerMensajeError(error: HttpErrorResponse, predeterminado: string): string {
+    const mensaje = error.error?.message;
+    return typeof mensaje === 'string' && mensaje.length > 0 ? mensaje : predeterminado;
+  }
 }

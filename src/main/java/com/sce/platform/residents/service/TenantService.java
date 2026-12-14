@@ -4,6 +4,7 @@ import com.sce.platform.residents.dto.CrearTenantResponse;
 import com.sce.platform.residents.dto.OwnerInicialRequest;
 import com.sce.platform.residents.dto.TenantRequest;
 import com.sce.platform.residents.dto.TenantResponse;
+import com.sce.platform.residents.dto.TenantUpdateRequest;
 import com.sce.platform.residents.entity.Tenant;
 import com.sce.platform.residents.enums.TenantEstado;
 import com.sce.platform.residents.repository.TenantRepository;
@@ -17,8 +18,13 @@ import com.sce.platform.users.repository.UsuarioTenantRepository;
 import com.sce.platform.users.service.UsuarioService;
 import com.sce.platform.users.service.UsuarioTenantService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +36,70 @@ public class TenantService {
     private final SlugGenerator slugGenerator;
     private final PasswordGenerator passwordGenerator;
 
+    // Lista tenants excepto los que tienen baja lógica.
+    @Transactional(readOnly = true)
+    public List<TenantResponse> listar() {
+        return tenantRepository
+                .findByEstadoNotOrderByNombreAsc(TenantEstado.INACTIVE)
+                .stream()
+                .map(this::convertirRespuesta)
+                .toList();
+    }
+
+    // Actualiza los campos permitidos y evita duplicar el RUC.
+    @Transactional
+    public TenantResponse actualizar(UUID id, TenantUpdateRequest request) {
+        Tenant tenant = buscarTenantVisible(id);
+
+        if (tenantRepository.existsByRucAndIdNot(request.getRuc(), id)) {
+            throw new IllegalStateException("El RUC ya está registrado");
+        }
+
+        tenant.setNombre(request.getNombre());
+        tenant.setRazonSocial(request.getRazonSocial());
+        tenant.setRuc(request.getRuc());
+
+        return convertirRespuesta(tenantRepository.save(tenant));
+    }
+
+    // Marca el tenant como inactivo para conservar su historial.
+    @Transactional
+    public void desactivar(UUID id) {
+        Tenant tenant = buscarTenantVisible(id);
+        tenant.setEstado(TenantEstado.INACTIVE);
+        tenantRepository.save(tenant);
+    }
+
+    // Busca un tenant editable y responde como no encontrado si está inactivo.
+    private Tenant buscarTenantVisible(UUID id) {
+        Tenant tenant = tenantRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Tenant no encontrado"
+                ));
+
+        if (tenant.getEstado() == TenantEstado.INACTIVE) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Tenant no encontrado"
+            );
+        }
+        return tenant;
+    }
+
+    // Convierte la entidad al formato público del API.
+    private TenantResponse convertirRespuesta(Tenant tenant) {
+        TenantResponse response = new TenantResponse();
+        response.setId(tenant.getId());
+        response.setNombre(tenant.getNombre());
+        response.setRazonSocial(tenant.getRazonSocial());
+        response.setRuc(tenant.getRuc());
+        response.setSlug(tenant.getSlug());
+        response.setEstado(tenant.getEstado());
+        return response;
+    }
+
+    // Crea un tenant junto con el propietario inicial.
     @Transactional
     public CrearTenantResponse crear(TenantRequest request) {
 
