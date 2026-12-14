@@ -4,11 +4,11 @@ import {Quote, QuoteStatus} from '../model/quotes.model';
 import {FormsModule} from '@angular/forms';
 
 const STATUSES: QuoteStatus[] = [
-  'Borrador',
-  'Enviada',
-  'En negociación',
-  'Aceptada',
-  'Rechazada'
+  'DRAFT',
+  'SENT',
+  'NEGOTIATION',
+  'ACCEPTED',
+  'REJECTED'
 ];
 @Component({
   selector: 'app-kanban-quote-list',

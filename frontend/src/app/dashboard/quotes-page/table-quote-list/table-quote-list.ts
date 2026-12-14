@@ -6,11 +6,11 @@ import {CustomDropdown} from '../../../shared/custom-dropdown/custom-dropdown';
 import {NgIcon} from '@ng-icons/core';
 
 const STATUSES: QuoteStatus[] = [
-  'Borrador',
-  'Enviada',
-  'En negociación',
-  'Aceptada',
-  'Rechazada'
+  'DRAFT',
+  'SENT',
+  'NEGOTIATION',
+  'ACCEPTED',
+  'REJECTED'
 ];
 
 @Component({
