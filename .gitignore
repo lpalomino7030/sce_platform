@@ -43,3 +43,7 @@ application-local.yml
 application-local.yaml
 /src/main/java/com/sce/platform/users/service/PrimerAdministradorService.java
 /src/main/java/com/sce/platform/users/service/PrimerAdministradorInitializer.java
+/src/main/java/com/sce/platform/users/service/BootstrapAdminInitializer.java
+/src/main/java/com/sce/platform/users/config/BootstrapAdminProperties.java
+/src/main/java/com/sce/platform/users/service/BootstrapAdminService.java
+/src/test/java/com/sce/platform/users/service/BootstrapAdminServiceTest.java
