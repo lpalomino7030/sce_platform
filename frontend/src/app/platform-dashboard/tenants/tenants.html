@@ -1,10 +1,46 @@
-
 <div class="tenants-page">
 
   <div class="tenant-title-page">
     <p>Tenant Registrados</p>
 
-    <a routerLink="crear" >Crear Tenant</a>
+    <a routerLink="crear">Crear Tenant</a>
   </div>
 
+
+  <div>
+
+    @if(cargando){
+    <p>Cargando tenants...</p>
+    } @else if (errorMensaje) {
+    <p> {{errorMensaje}} </p>
+    }
+    @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (tenant of tenants; track tenant.id) {
+        <tr>
+          <td>
+            {{tenant.id}}
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="1">
+            no hay registrados
+          </td>
+        </tr>
+        }
+
+      </tbody>
+
+    </table>
+    }
+
+  </div>
 </div>

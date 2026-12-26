@@ -5,7 +5,12 @@
   padding: 2px;
   border-radius: 50%;
   background: #efecec;
+  color: #403d3d;
   border: 1px solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 .btn-cerrar-modalTenants:hover{
   background: #403d3d;

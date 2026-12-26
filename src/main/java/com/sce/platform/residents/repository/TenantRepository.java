@@ -8,7 +8,6 @@ import java.util.UUID;
 import java.util.List;
 
 
-
 @Repository
 public interface TenantRepository extends JpaRepository<Tenant, UUID> {
     boolean existsBySlug(String slug);
