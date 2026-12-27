@@ -2,14 +2,22 @@
 
   <div class="tenant-title-page">
     <div class="tenant-subTitle">
-      <strong>Tenant Registrados</strong>
+      <strong class="subtittletext">Tenant Registrados</strong>
       <p>Gestiona las empresas, modifica estados y crea empresas asociadas.</p>
 
     </div>
 
-    <a class="btn botonIrCrearTenant" routerLink="crear">Crear Tenant</a>
+    <a class="btn botonIrCrearTenant" routerLink="crear">
+      <ng-icon name="lucidePlus" size="18"></ng-icon>
+      Crear Tenant
+    </a>
   </div>
 
+  <div class="TenantsCardsItems">
+    <app-card-tenant-item [titulo]="'Total Tenants'" [icononame]="'lucidePlus'" [cantidad]="5" [slugItem]="''"/>
+    <app-card-tenant-item [titulo]="'Tenants Activos'" [icononame]="'lucidePlus'" [cantidad]="5" [slugItem]="''"/>
+    <app-card-tenant-item [titulo]="'Inactivo / Pendientes'" [icononame]="'lucidePlus'" [cantidad]="5" [slugItem]="''"/>
+  </div>
 
   <div>
 
