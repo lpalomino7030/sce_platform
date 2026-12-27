@@ -1,9 +1,13 @@
 <div class="tenants-page">
 
   <div class="tenant-title-page">
-    <p>Tenant Registrados</p>
+    <div class="tenant-subTitle">
+      <strong>Tenant Registrados</strong>
+      <p>Gestiona las empresas, modifica estados y crea empresas asociadas.</p>
 
-    <a routerLink="crear">Crear Tenant</a>
+    </div>
+
+    <a class="btn botonIrCrearTenant" routerLink="crear">Crear Tenant</a>
   </div>
 
 
@@ -18,7 +22,15 @@
     <table>
       <thead>
         <tr>
-          <th>ID</th>
+          <th>RUC</th>
+          <th>RAZON SOCIAL</th>
+          <th>NOMBRE</th>
+
+
+          <th>SLUG</th>
+          <th>ESTADO</th>
+          <th></th>
+
         </tr>
       </thead>
       <tbody>
@@ -26,12 +38,29 @@
         @for (tenant of tenants; track tenant.id) {
         <tr>
           <td>
-            {{tenant.id}}
+            {{tenant.ruc}}
+          </td>
+          <td>
+            {{tenant.razonSocial}}
+          </td>
+          <td>
+            {{tenant.nombre}}
+          </td>
+
+
+          <td>
+            {{tenant.slug}}
+          </td>
+          <td>
+            {{tenant.estado}}
+          </td>
+          <td>
+            <a [routerLink]="['ver',tenant.id]">IR</a>
           </td>
         </tr>
         } @empty {
         <tr>
-          <td colspan="1">
+          <td colspan="5">
             no hay registrados
           </td>
         </tr>

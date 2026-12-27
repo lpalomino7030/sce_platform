@@ -5,10 +5,8 @@ import {
   Validators
 } from '@angular/forms';
 
-import { CrearTenantResponse } from '../models/crear-tenant-response';
 import {TenantService} from '../services/tenants';
-import {TenantRequest} from '../models/Tenant-Request';
-import {RouterLink} from '@angular/router';
+import {RouterLink, Router, ActivatedRoute} from '@angular/router';
 import {TenantResponse} from '../models/tenant-response';
 
 
@@ -21,10 +19,13 @@ import {TenantResponse} from '../models/tenant-response';
 export class Tenants {
 
   private tenantService = inject(TenantService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute)
   tenants: TenantResponse[]=[];
   cargando = true;
   errorMensaje = '';
 
+  
 
 
   ngOnInit():void{
@@ -46,6 +47,9 @@ export class Tenants {
     );
   }
 
-
+  detalleTenant(id:string):void{
+    console.log(id);
+    this.router.navigate(['ver', id], { relativeTo : this.route})
+  }
 
 }
