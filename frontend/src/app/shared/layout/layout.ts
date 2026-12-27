@@ -30,7 +30,7 @@ export class Layout {
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
 
-  @Input() title = 'SCE Platform';
+  @Input() title = 'SCE PLATFORM';
   @Input() menuItems: MenuItem[] = [];
 
   cerrarSesion(): void {
