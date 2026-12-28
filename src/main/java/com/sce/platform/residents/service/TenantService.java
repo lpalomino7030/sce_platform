@@ -118,76 +118,9 @@ public class TenantService {
     }
 
 
-    @Transactional
-    public Usuario crearUsuarioParaTenant(
-            Usuario creador,
-            Tenant tenant,
-            UsuarioRequest request,
-            UsuarioTenantRole role
-    ) {
 
-        UsuarioTenant usuarioTenantCreador =
-                usuarioTenantRepository
-                        .findByIdUsuarioIdAndIdTenantId(
-                                creador.getId(),
-                                tenant.getId()
-                        )
-                        .orElseThrow(() ->
-                                new IllegalStateException(
-                                        "El usuario no pertenece al tenant"
-                                )
-                        );
 
-        if (usuarioTenantCreador.getEstado()
-                != UsuarioTenantEstado.ACTIVE) {
 
-            throw new IllegalStateException(
-                    "El usuario no tiene una membresía activa"
-            );
-        }
-
-        UsuarioTenantRole roleCreador =
-                usuarioTenantCreador.getRole();
-
-        if (!roleCreador.puedeCrear(role)) {
-
-            throw new IllegalStateException(
-                    "El usuario no tiene permisos para crear "
-                            + "un usuario con rol " + role
-            );
-        }
-
-        UsuarioRequest usuario = new UsuarioRequest();
-
-        usuario.setNombreUsuario(
-                request.getNombreUsuario()
-        );
-
-        usuario.setCorreo(
-                request.getCorreo()
-        );
-
-        usuario.setNombres(
-                request.getNombres()
-        );
-
-        usuario.setApellidos(
-                request.getApellidos()
-        );
-
-        Usuario usuarioCreado =
-                usuarioService.crear(
-                        usuario
-                );
-
-        usuarioTenantService.asociar(
-                tenant,
-                usuarioCreado,
-                role
-        );
-
-        return usuarioCreado;
-    }
 
 
 }
