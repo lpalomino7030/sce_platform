@@ -9,6 +9,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import javax.naming.Name;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -22,6 +23,7 @@ public class Tenant {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "tenant_Id")
     private UUID tenantId;
 
     @Column(name = "nombre", nullable = false, length = 150)

@@ -55,9 +55,9 @@ public class AuthService {
         LoginResponse response = crearRespuestaBase(usuario);
 
         // 1. Verificar si es usuario de Plataforma
-        Optional<UsuarioPlataforma> plataformaOpt = usuarioPlataformaRepository.findByUsuario_Id(usuario.getId());
+        Optional<UsuarioPlataforma> plataformaOpt = usuarioPlataformaRepository.findByUsuario_Id(usuario.getUsuario_id());
         if (plataformaOpt.isPresent()) {
-            configurarLoginPlataforma(response, usuario.getId(), plataformaOpt.get());
+            configurarLoginPlataforma(response, usuario.getUsuario_id(), plataformaOpt.get());
             return response;
         }
 
@@ -66,7 +66,7 @@ public class AuthService {
 
         // Caso A: Inició sesión directo con identificador de empresa (ej. juan@empresa.com)
         if (usuarioTenant != null) {
-            configurarLoginTenantUnico(response, usuario.getId(), usuarioTenant);
+            configurarLoginTenantUnico(response, usuario.getUsuario_id(), usuarioTenant);
             return response;
         }
 
@@ -77,9 +77,9 @@ public class AuthService {
         }
 
         if (relacionesActivas.size() == 1) {
-            configurarLoginTenantUnico(response, usuario.getId(), relacionesActivas.getFirst());
+            configurarLoginTenantUnico(response, usuario.getUsuario_id(), relacionesActivas.getFirst());
         } else {
-            configurarSeleccionMultipleTenants(response, usuario.getId(), relacionesActivas);
+            configurarSeleccionMultipleTenants(response, usuario.getUsuario_id(), relacionesActivas);
         }
 
         return response;
@@ -165,7 +165,7 @@ public class AuthService {
 
     private LoginResponse crearRespuestaBase(Usuario usuario) {
         LoginResponse response = new LoginResponse();
-        response.setUsuarioId(usuario.getId());
+        response.setUsuarioId(usuario.getUsuario_id());
         response.setNombres(usuario.getNombres());
         response.setNombreUsuario(usuario.getNombreUsuario());
         return response;

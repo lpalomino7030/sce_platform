@@ -47,7 +47,7 @@ public class UsuarioTenantService {
                     "El tenant no está activo"
             );
         }
-        if (usuarioPlataformaRepository.existsByUsuario_Id(usuario.getId())) {
+        if (usuarioPlataformaRepository.existsByUsuario_Id(usuario.getUsuario_id())) {
             throw new IllegalStateException(
                  "Un usuario de plataforma no puede asociarse a un tenant"
             );
@@ -64,7 +64,7 @@ public class UsuarioTenantService {
         boolean existe = usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
                         tenant.getTenantId(),
-                        usuario.getId()
+                        usuario.getUsuario_id()
                 );
 
         if (existe) {
@@ -73,7 +73,7 @@ public class UsuarioTenantService {
             );
         }
 
-        long cantidad = usuarioTenantRepository.countByIdUsuarioId(usuario.getId());
+        long cantidad = usuarioTenantRepository.countByIdUsuarioId(usuario.getUsuario_id());
 
         if (cantidad >= MAX_TENANTS_POR_USUARIO) {
             throw new IllegalStateException("El usuario ya pertenece al maximo de "+MAX_TENANTS_POR_USUARIO+" tenants permitidos");
@@ -82,7 +82,7 @@ public class UsuarioTenantService {
         // 4. Construir UsuarioTenantId
         UsuarioTenantId id = new UsuarioTenantId(
                 tenant.getTenantId(),
-                usuario.getId()
+                usuario.getUsuario_id()
         );
 
 
@@ -165,7 +165,7 @@ public class UsuarioTenantService {
         CrearUsuarioTenantResponse response =
              new CrearUsuarioTenantResponse();
 
-        response.setUsuarioId(usuario.getId());
+        response.setUsuarioId(usuario.getUsuario_id());
         response.setNombreUsuario(usuario.getNombreUsuario());
         response.setIdentificadorSce(
              usuariotenant.getIdentificadorSce()

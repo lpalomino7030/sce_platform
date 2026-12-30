@@ -99,7 +99,7 @@ public class TenantService {
 
                 CrearTenantResponse.UsuarioInicialResponse owner = new CrearTenantResponse.UsuarioInicialResponse();
 
-                owner.setId(usuarioGuardado.getId().toString());
+                owner.setId(usuarioGuardado.getUsuario_id().toString());
                 owner.setNombreUsuario(usuarioGuardado.getNombreUsuario());
                 owner.setCorreo(usuarioGuardado.getCorreo());
                 owner.setNombres(usuarioGuardado.getNombres());
@@ -123,7 +123,7 @@ public class TenantService {
 
                 UsuarioTenant usuarioTenantCreador = usuarioTenantRepository
                                 .findByIdUsuarioIdAndIdTenantId(
-                                                creador.getId(),
+                                                creador.getUsuario_id(),
                                                 tenant.getTenantId())
                                 .orElseThrow(() -> new IllegalStateException(
                                                 "El usuario no pertenece al tenant"));

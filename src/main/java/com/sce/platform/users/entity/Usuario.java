@@ -22,7 +22,8 @@ import java.util.UUID;
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @Column(name = "usuario_id")
+    private UUID usuario_id;
 
     @Column(
             name = "codigo_sce",

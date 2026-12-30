@@ -96,7 +96,7 @@ public class IntegracionUsuarioService {
         if (usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
                         tenantSolicitante.getTenantId(),
-                        usuario.getId()
+                        usuario.getUsuario_id()
                 )) {
 
             throw new IllegalStateException(
@@ -106,7 +106,7 @@ public class IntegracionUsuarioService {
 
         long cantidadTenants =
                 usuarioTenantRepository.countByIdUsuarioId(
-                        usuario.getId()
+                        usuario.getUsuario_id()
                 );
 
         if (cantidadTenants >= MAX_TENANTS_POR_USUARIO) {
@@ -118,7 +118,7 @@ public class IntegracionUsuarioService {
         boolean solicitudPendiente =
                 solicitudRepository
                         .existsByUsuarioIdAndTenantSolicitanteIdAndEstado(
-                                usuario.getId(),
+                                usuario.getUsuario_id(),
                                 tenantSolicitante.getTenantId(),
                                 SolicitudIntegracionEstado.PENDING
                         );
@@ -234,7 +234,7 @@ public class IntegracionUsuarioService {
 
         long cantidadTenants =
                 usuarioTenantRepository.countByIdUsuarioId(
-                        usuarioSolicitado.getId()
+                        usuarioSolicitado.getUsuario_id()
                 );
 
         if (cantidadTenants >= MAX_TENANTS_POR_USUARIO) {
@@ -247,7 +247,7 @@ public class IntegracionUsuarioService {
         if (usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
                         solicitud.getTenantSolicitante().getTenantId(),
-                        usuarioSolicitado.getId()
+                        usuarioSolicitado.getUsuario_id()
                 )) {
 
             throw new IllegalStateException(
