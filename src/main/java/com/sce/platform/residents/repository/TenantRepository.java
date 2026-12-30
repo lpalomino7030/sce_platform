@@ -14,6 +14,6 @@ public interface TenantRepository extends JpaRepository<Tenant, UUID> {
     boolean existsByRuc(String ruc);
 
 
-    List<Tenant> findByTenantId(UUID tenantId);
+    List<Tenant> findBytenantId(UUID tenantId);
 
 }

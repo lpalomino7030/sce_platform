@@ -63,7 +63,7 @@ public class UsuarioTenantService {
         // 3. Comprobar que no exista la relación
         boolean existe = usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
-                        tenant.getId(),
+                        tenant.getTenantId(),
                         usuario.getId()
                 );
 
@@ -81,7 +81,7 @@ public class UsuarioTenantService {
 
         // 4. Construir UsuarioTenantId
         UsuarioTenantId id = new UsuarioTenantId(
-                tenant.getId(),
+                tenant.getTenantId(),
                 usuario.getId()
         );
 

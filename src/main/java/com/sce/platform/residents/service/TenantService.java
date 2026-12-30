@@ -88,7 +88,7 @@ public class TenantService {
 
                 // Ajustar este mapeo a los campos reales de TenantResponse.
                 TenantResponse tenantResponse = new TenantResponse();
-                tenantResponse.setId(tenantGuardado.getId());
+                tenantResponse.setId(tenantGuardado.getTenantId());
                 tenantResponse.setNombre(tenantGuardado.getNombre());
                 tenantResponse.setRazonSocial(tenantGuardado.getRazonSocial());
                 tenantResponse.setRuc(tenantGuardado.getRuc());
@@ -124,7 +124,7 @@ public class TenantService {
                 UsuarioTenant usuarioTenantCreador = usuarioTenantRepository
                                 .findByIdUsuarioIdAndIdTenantId(
                                                 creador.getId(),
-                                                tenant.getId())
+                                                tenant.getTenantId())
                                 .orElseThrow(() -> new IllegalStateException(
                                                 "El usuario no pertenece al tenant"));
 
@@ -173,7 +173,7 @@ public class TenantService {
                 return tenantRepository.findAll()
                                 .stream()
                                 .map(t -> new TenantResponse(
-                                                t.getId(), t.getNombre(), t.getRazonSocial(), t.getRuc(), t.getSlug(),
+                                                t.getTenantId(), t.getNombre(), t.getRazonSocial(), t.getRuc(), t.getSlug(),
                                                 t.getEstado()))
                                 .toList();
         }

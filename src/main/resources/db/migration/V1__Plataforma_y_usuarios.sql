@@ -1,30 +1,32 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE tenants (
-id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
-nombre VARCHAR(150) NOT NULL,
-razon_social VARCHAR(200) NOT NULL,
-ruc VARCHAR(11) NOT NULL,
-slug VARCHAR(100) NOT NULL,
-estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
-fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-fecha_actualizacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    nombre VARCHAR(150) NOT NULL,
+    razon_social VARCHAR(200) NOT NULL,
+    ruc VARCHAR(11) NOT NULL,
+    slug VARCHAR(100) NOT NULL,
 
-CONSTRAINT uq_tenants_ruc
-UNIQUE (ruc),
+    estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
 
-CONSTRAINT uq_tenants_slug
-UNIQUE (slug),
+    fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-CONSTRAINT ck_tenants_estado
-CHECK (
- estado IN (
-            'ACTIVE',
-            'SUSPENDED',
-            'INACTIVE'
-     )
- )
+    CONSTRAINT uq_tenants_ruc
+        UNIQUE (ruc),
+
+    CONSTRAINT uq_tenants_slug
+        UNIQUE (slug),
+
+    CONSTRAINT ck_tenants_estado
+        CHECK (
+            estado IN (
+                'ACTIVE',
+                'SUSPENDED',
+                'INACTIVE'
+            )
+        )
 );
 
 CREATE TABLE usuarios (
@@ -73,10 +75,10 @@ CREATE TABLE usuarios_tenants (
   CONSTRAINT pk_usuarios_tenants
       PRIMARY KEY (tenant_id, usuario_id),
 
-  CONSTRAINT fk_usuarios_tenants_tenant
-      FOREIGN KEY (tenant_id)
-          REFERENCES tenants(id)
-          ON DELETE CASCADE,
+CONSTRAINT fk_usuarios_tenants_tenant
+    FOREIGN KEY (tenant_id)
+        REFERENCES tenants(tenant_id)
+        ON DELETE CASCADE,
 
   CONSTRAINT fk_usuarios_tenants_usuario
       FOREIGN KEY (usuario_id)
@@ -129,14 +131,14 @@ CREATE TABLE solicitudes_usuario_tenant (
             ON DELETE CASCADE,
 
     CONSTRAINT fk_solicitudes_usuario_tenant_solicitante
-        FOREIGN KEY (tenant_solicitante_id)
-            REFERENCES tenants(id)
-            ON DELETE CASCADE,
+    FOREIGN KEY (tenant_solicitante_id)
+        REFERENCES tenants(tenant_id)
+        ON DELETE CASCADE,
 
     CONSTRAINT fk_solicitudes_usuario_tenant_autorizador
-        FOREIGN KEY (tenant_autorizador_id)
-            REFERENCES tenants(id)
-            ON DELETE CASCADE,
+    FOREIGN KEY (tenant_autorizador_id)
+        REFERENCES tenants(tenant_id)
+        ON DELETE CASCADE,
 
     CONSTRAINT fk_solicitudes_usuario_solicitado_por
         FOREIGN KEY (solicitado_por)

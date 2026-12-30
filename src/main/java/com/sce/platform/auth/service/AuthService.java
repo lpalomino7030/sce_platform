@@ -100,7 +100,7 @@ public class AuthService {
 
         String token = jwtService.generateTenantToken(
              usuarioId,
-             usuarioTenant.getTenant().getId(),
+             usuarioTenant.getTenant().getTenantId(),
              usuarioTenant.getRole()
         );
 
@@ -181,7 +181,7 @@ public class AuthService {
     private void configurarLoginTenantUnico(LoginResponse response, UUID usuarioId, UsuarioTenant relacion) {
         String token = jwtService.generateTenantToken(
              usuarioId,
-             relacion.getTenant().getId(),
+             relacion.getTenant().getTenantId(),
              relacion.getRole()
         );
         response.setTenantSeleccionado(mapearTenant(relacion));
@@ -201,7 +201,7 @@ public class AuthService {
 
     private TenantDisponibleResponse mapearTenant(UsuarioTenant relacion) {
         TenantDisponibleResponse dto = new TenantDisponibleResponse();
-        dto.setId(relacion.getTenant().getId());
+        dto.setId(relacion.getTenant().getTenantId());
         dto.setNombre(relacion.getTenant().getNombre());
         dto.setRole(relacion.getRole());
         return dto;

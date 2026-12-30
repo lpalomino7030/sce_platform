@@ -22,7 +22,7 @@ public class Tenant {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    private UUID tenantId;
 
     @Column(name = "nombre", nullable = false, length = 150)
     private String nombre;
