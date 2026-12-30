@@ -30,34 +30,38 @@ CREATE TABLE tenants (
 );
 
 CREATE TABLE usuarios (
-id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-codigo_sce VARCHAR(10) NOT NULL,
-nombre_usuario VARCHAR(50) NOT NULL,
-correo VARCHAR(150) NOT NULL,
-password_hash VARCHAR(255) NOT NULL,
-nombres VARCHAR(100),
-apellidos VARCHAR(100),
-estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
-fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-fecha_actualizacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    usuario_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
-CONSTRAINT uq_usuarios_nombre_usuario
-UNIQUE (nombre_usuario),
+    codigo_sce VARCHAR(10) NOT NULL,
+    nombre_usuario VARCHAR(50) NOT NULL,
+    correo VARCHAR(150) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
 
-CONSTRAINT uq_usuarios_correo
-UNIQUE (correo),
+    nombres VARCHAR(100),
+    apellidos VARCHAR(100),
 
-CONSTRAINT uq_codigo_sce
-UNIQUE (codigo_sce),
+    estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
 
-CONSTRAINT ck_usuarios_estado
-CHECK (
-  estado IN (
-             'ACTIVE',
-             'LOCKED',
-             'DISABLED'
-      )
-  )
+    fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_usuarios_nombre_usuario
+        UNIQUE (nombre_usuario),
+
+    CONSTRAINT uq_usuarios_correo
+        UNIQUE (correo),
+
+    CONSTRAINT uq_codigo_sce
+        UNIQUE (codigo_sce),
+
+    CONSTRAINT ck_usuarios_estado
+        CHECK (
+            estado IN (
+                'ACTIVE',
+                'LOCKED',
+                'DISABLED'
+            )
+        )
 );
 
 CREATE TABLE usuarios_tenants (
@@ -80,10 +84,10 @@ CONSTRAINT fk_usuarios_tenants_tenant
         REFERENCES tenants(tenant_id)
         ON DELETE CASCADE,
 
-  CONSTRAINT fk_usuarios_tenants_usuario
-      FOREIGN KEY (usuario_id)
-          REFERENCES usuarios(id)
-          ON DELETE CASCADE,
+CONSTRAINT fk_usuarios_tenants_usuario
+    FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(usuario_id)
+        ON DELETE CASCADE,
 
   CONSTRAINT uq_usuarios_tenants_identificador_sce
       UNIQUE (identificador_sce),
@@ -125,10 +129,10 @@ CREATE TABLE solicitudes_usuario_tenant (
     fecha_resolucion TIMESTAMPTZ,
 
 -- Relaciones (Llaves Foráneas)
-    CONSTRAINT fk_solicitudes_usuario_usuario
-        FOREIGN KEY (usuario_id)
-            REFERENCES usuarios(id)
-            ON DELETE CASCADE,
+CONSTRAINT fk_solicitudes_usuario_usuario
+    FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(usuario_id)
+        ON DELETE CASCADE,
 
     CONSTRAINT fk_solicitudes_usuario_tenant_solicitante
     FOREIGN KEY (tenant_solicitante_id)
@@ -140,13 +144,13 @@ CREATE TABLE solicitudes_usuario_tenant (
         REFERENCES tenants(tenant_id)
         ON DELETE CASCADE,
 
-    CONSTRAINT fk_solicitudes_usuario_solicitado_por
-        FOREIGN KEY (solicitado_por)
-            REFERENCES usuarios(id),
+CONSTRAINT fk_solicitudes_usuario_solicitado_por
+    FOREIGN KEY (solicitado_por)
+        REFERENCES usuarios(usuario_id),
 
-    CONSTRAINT fk_solicitudes_usuario_resuelto_por
-        FOREIGN KEY (resuelto_por)
-            REFERENCES usuarios(id),
+CONSTRAINT fk_solicitudes_usuario_resuelto_por
+    FOREIGN KEY (resuelto_por)
+        REFERENCES usuarios(usuario_id),
 
 -- Restricciones de contenido (Checks para Enums)
     CONSTRAINT ck_solicitudes_usuario_rol_solicitado
@@ -162,10 +166,10 @@ CREATE TABLE usuario_plataforma
     usuario_id UUID NOT NULL UNIQUE,
     role_plataforma VARCHAR(50) NOT NULL,
 
-    CONSTRAINT fk_usuario_plataforma
-        FOREIGN KEY (usuario_id)
-            REFERENCES usuarios(id)
-            ON DELETE CASCADE,
+CONSTRAINT fk_usuario_plataforma
+    FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(usuario_id)
+        ON DELETE CASCADE,
 
     CONSTRAINT ck_usuario_plataforma_role
         CHECK (
