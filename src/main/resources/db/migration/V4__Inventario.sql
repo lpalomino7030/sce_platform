@@ -17,7 +17,7 @@ CREATE TABLE almacenes (
 
                            CONSTRAINT fk_almacenes_tenant
                                FOREIGN KEY (tenant_id)
-                                   REFERENCES tenants(id),
+                                   REFERENCES tenants(tenant_id),
 
                            CONSTRAINT uq_almacenes_tenant_id
                                UNIQUE (tenant_id, almacenes_id),

@@ -55,9 +55,9 @@ public class AuthService {
         LoginResponse response = crearRespuestaBase(usuario);
 
         // 1. Verificar si es usuario de Plataforma
-        Optional<UsuarioPlataforma> plataformaOpt = usuarioPlataformaRepository.findByUsuario_Id(usuario.getUsuario_id());
+        Optional<UsuarioPlataforma> plataformaOpt = usuarioPlataformaRepository.findByUsuario_UsuarioId(usuario.getUsuarioId());
         if (plataformaOpt.isPresent()) {
-            configurarLoginPlataforma(response, usuario.getUsuario_id(), plataformaOpt.get());
+            configurarLoginPlataforma(response, usuario.getUsuarioId(), plataformaOpt.get());
             return response;
         }
 
@@ -66,7 +66,7 @@ public class AuthService {
 
         // Caso A: Inició sesión directo con identificador de empresa (ej. juan@empresa.com)
         if (usuarioTenant != null) {
-            configurarLoginTenantUnico(response, usuario.getUsuario_id(), usuarioTenant);
+            configurarLoginTenantUnico(response, usuario.getUsuarioId(), usuarioTenant);
             return response;
         }
 
@@ -77,9 +77,9 @@ public class AuthService {
         }
 
         if (relacionesActivas.size() == 1) {
-            configurarLoginTenantUnico(response, usuario.getUsuario_id(), relacionesActivas.getFirst());
+            configurarLoginTenantUnico(response, usuario.getUsuarioId(), relacionesActivas.getFirst());
         } else {
-            configurarSeleccionMultipleTenants(response, usuario.getUsuario_id(), relacionesActivas);
+            configurarSeleccionMultipleTenants(response, usuario.getUsuarioId(), relacionesActivas);
         }
 
         return response;
@@ -165,7 +165,7 @@ public class AuthService {
 
     private LoginResponse crearRespuestaBase(Usuario usuario) {
         LoginResponse response = new LoginResponse();
-        response.setUsuarioId(usuario.getUsuario_id());
+        response.setUsuarioId(usuario.getUsuarioId());
         response.setNombres(usuario.getNombres());
         response.setNombreUsuario(usuario.getNombreUsuario());
         return response;

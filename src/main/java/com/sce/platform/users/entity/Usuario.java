@@ -23,7 +23,7 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "usuario_id")
-    private UUID usuario_id;
+    private UUID usuarioId;
 
     @Column(
             name = "codigo_sce",

@@ -42,7 +42,7 @@ CREATE TABLE cotizaciones (
 
                                   CONSTRAINT fk_cotizaciones_tenant
                                   FOREIGN KEY (tenant_id)
-                                  REFERENCES tenants(id),
+                                  REFERENCES tenants(tenant_id),
 
                               CONSTRAINT fk_cotizaciones_responsable
                                   FOREIGN KEY (tenant_id, responsable_id)

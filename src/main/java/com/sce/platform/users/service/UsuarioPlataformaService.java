@@ -50,12 +50,12 @@ public class UsuarioPlataformaService {
                  "El usuario debe estar activo");
         }
 
-        if (plataformaRepository.existsByUsuario_Id(usuarioId)) {
+        if (plataformaRepository.existsByUsuario_UsuarioId(usuarioId)) {
             throw new IllegalStateException(
                  "El usuario ya tiene acceso a la plataforma");
         }
 
-        if (usuarioTenantRepository.existsByUsuario_Id(usuarioId)) {
+        if (usuarioTenantRepository.existsByUsuario_UsuarioId(usuarioId)) {
             throw new IllegalStateException(
                  "El usuario ya tiene una membresía empresarial");
         }

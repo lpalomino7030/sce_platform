@@ -31,7 +31,7 @@ public class UsuarioController {
 
         UsuarioResponse response = new UsuarioResponse();
 
-        response.setId(usuarioCreado.getUsuario_id());
+        response.setId(usuarioCreado.getUsuarioId());
         response.setNombreUsuario(usuarioCreado.getNombreUsuario());
         response.setCorreo(usuarioCreado.getCorreo());
         response.setNombres(usuarioCreado.getNombres());

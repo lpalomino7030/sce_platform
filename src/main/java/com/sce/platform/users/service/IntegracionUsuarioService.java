@@ -96,7 +96,7 @@ public class IntegracionUsuarioService {
         if (usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
                         tenantSolicitante.getTenantId(),
-                        usuario.getUsuario_id()
+                        usuario.getUsuarioId()
                 )) {
 
             throw new IllegalStateException(
@@ -106,7 +106,7 @@ public class IntegracionUsuarioService {
 
         long cantidadTenants =
                 usuarioTenantRepository.countByIdUsuarioId(
-                        usuario.getUsuario_id()
+                        usuario.getUsuarioId()
                 );
 
         if (cantidadTenants >= MAX_TENANTS_POR_USUARIO) {
@@ -117,8 +117,8 @@ public class IntegracionUsuarioService {
 
         boolean solicitudPendiente =
                 solicitudRepository
-                        .existsByUsuarioIdAndTenantSolicitanteIdAndEstado(
-                                usuario.getUsuario_id(),
+                        .existsByUsuario_UsuarioIdAndTenantSolicitante_TenantIdAndEstado(
+                                usuario.getUsuarioId(),
                                 tenantSolicitante.getTenantId(),
                                 SolicitudIntegracionEstado.PENDING
                         );
@@ -234,7 +234,7 @@ public class IntegracionUsuarioService {
 
         long cantidadTenants =
                 usuarioTenantRepository.countByIdUsuarioId(
-                        usuarioSolicitado.getUsuario_id()
+                        usuarioSolicitado.getUsuarioId()
                 );
 
         if (cantidadTenants >= MAX_TENANTS_POR_USUARIO) {
@@ -247,7 +247,7 @@ public class IntegracionUsuarioService {
         if (usuarioTenantRepository
                 .existsByIdTenantIdAndIdUsuarioId(
                         solicitud.getTenantSolicitante().getTenantId(),
-                        usuarioSolicitado.getUsuario_id()
+                        usuarioSolicitado.getUsuarioId()
                 )) {
 
             throw new IllegalStateException(

@@ -21,7 +21,7 @@ CREATE TABLE productos (
 
                            CONSTRAINT fk_productos_tenant
                                FOREIGN KEY (tenant_id)
-                                   REFERENCES tenants(id),
+                                   REFERENCES tenants(tenant_id),
 
                            CONSTRAINT uq_productos_tenant_codigo
                                UNIQUE (tenant_id, codigo),

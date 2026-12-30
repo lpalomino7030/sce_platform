@@ -25,5 +25,5 @@ public interface UsuarioTenantRepository extends JpaRepository<UsuarioTenant, Us
             UUID tenantId
     );
 
-    boolean existsByUsuario_Id(UUID usuarioId);
+    boolean existsByUsuario_UsuarioId(UUID usuarioId);
 }

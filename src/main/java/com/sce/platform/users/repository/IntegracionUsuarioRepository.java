@@ -11,13 +11,13 @@ import java.util.UUID;
 @Repository
 public interface IntegracionUsuarioRepository extends JpaRepository<SolicitudUsuarioTenant, UUID> {
 
-    boolean existsByUsuarioIdAndTenantSolicitanteIdAndEstado(
+    boolean existsByUsuario_UsuarioIdAndTenantSolicitante_TenantIdAndEstado(
             UUID usuarioId,
             UUID tenantSolicitanteId,
             SolicitudIntegracionEstado estado
     );
 
-    List<SolicitudUsuarioTenant> findByTenantAutorizadorIdAndEstado(
+    List<SolicitudUsuarioTenant> findByTenantAutorizador_TenantIdAndEstado(
             UUID tenantAutorizadorId,
             SolicitudIntegracionEstado estado
     );

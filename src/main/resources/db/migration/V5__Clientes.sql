@@ -23,7 +23,7 @@ CREATE TABLE clientes (
 
                           CONSTRAINT fk_clientes_tenant
                               FOREIGN KEY (tenant_id)
-                                  REFERENCES tenants(id),
+                                  REFERENCES tenants(tenant_id),
 
                           CONSTRAINT uq_clientes_tenant_id
                               UNIQUE (tenant_id, clientes_id),
