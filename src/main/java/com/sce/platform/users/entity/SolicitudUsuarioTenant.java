@@ -1,20 +1,5 @@
 package com.sce.platform.users.entity;
 
-
-/*
-SolicitudUsuarioTenant
-────────────────────────────
-id
-usuarioId
-tenantSolicitanteId
-rolSolicitado
-estado
-solicitadoPor
-resueltoPor
-fechaSolicitud
-fechaResolucion
- */
-
 import com.sce.platform.residents.entity.Tenant;
 import com.sce.platform.users.enums.SolicitudIntegracionEstado;
 import com.sce.platform.users.enums.UsuarioTenantRole;

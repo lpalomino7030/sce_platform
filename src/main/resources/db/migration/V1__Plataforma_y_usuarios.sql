@@ -128,7 +128,7 @@ CREATE TABLE solicitudes_usuario_tenant (
     fecha_solicitud TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fecha_resolucion TIMESTAMPTZ,
 
--- Relaciones (Llaves Foráneas)
+
 CONSTRAINT fk_solicitudes_usuario_usuario
     FOREIGN KEY (usuario_id)
         REFERENCES usuarios(usuario_id)
@@ -152,12 +152,11 @@ CONSTRAINT fk_solicitudes_usuario_resuelto_por
     FOREIGN KEY (resuelto_por)
         REFERENCES usuarios(usuario_id),
 
--- Restricciones de contenido (Checks para Enums)
     CONSTRAINT ck_solicitudes_usuario_rol_solicitado
-        CHECK (rol_solicitado IN ('OWNER', 'ADMIN', 'USER')), -- Ajustar según los valores reales de tu UsuarioTenantRole
+        CHECK (rol_solicitado IN ('OWNER', 'ADMIN', 'USER')),
 
     CONSTRAINT ck_solicitudes_usuario_estado
-        CHECK (estado IN ('PENDING', 'APPROVED', 'REJECTED', 'CANCELED')) -- Ajustar según los valores reales de tu SolicitudUsuarioTenantEstado
+        CHECK (estado IN ('PENDING', 'APPROVED', 'REJECTED', 'CANCELED'))
 );
 
 CREATE TABLE usuario_plataforma
