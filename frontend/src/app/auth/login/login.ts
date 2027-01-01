@@ -45,19 +45,12 @@ export class Login {
       .login(this.loginForm.getRawValue())
       .subscribe(response => {
 
-        // console.log(
-        //   'Respuesta del servidor:',
-        //   response
-        // );
+
 
         // Guardamos el contexto de la sesión
         this.authService.guardarContexto(
           response.context
         );
-
-        // =====================================================
-        // PLATFORM
-        // =====================================================
 
         if (response.context === 'PLATFORM') {
 
@@ -81,13 +74,9 @@ export class Login {
           return;
         }
 
-        // =====================================================
-        // TENANT
-        // =====================================================
 
         if (response.context === 'TENANT') {
 
-          // Usuario con un único tenant
           if (response.token) {
 
             this.authService.guardarToken(
@@ -103,7 +92,6 @@ export class Login {
             return;
           }
 
-          // Usuario con múltiples tenants
           if (
             response.selectionToken &&
             response.tenants
@@ -134,17 +122,6 @@ export class Login {
       });
   }
 
-  probarAutenticacion(): void {
 
-    this.authService
-      .probarAutenticacion()
-      .subscribe(response => {
 
-        console.log(
-          'Respuesta del backend:',
-          response
-        );
-
-      });
-  }
 }

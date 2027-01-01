@@ -1,0 +1,44 @@
+.platformInicio {
+    display: flex;
+    flex-direction: column;
+}
+
+.headerPlatform {
+    height: 2.5rem;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.legendPlatform {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 85%;
+}
+
+.legendPlatform p {
+    font-weight: bold;
+    font-size: 1.4rem;
+
+}
+
+.perfilLegend {
+    display: flex;
+    gap: 5px;
+    padding: 2px 5px;
+    width: 15%;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+.dataPerfilLegend {
+    display: flex;
+    flex-direction: column;
+}
+
+.dataPerfilLegend  p{
+    font-weight: bold;
+}
+

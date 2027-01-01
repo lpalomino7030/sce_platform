@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { LoginRequest } from './models/login-request';
 import { LoginResponse } from './models/login-response';
-import {TenantSeleccionadoRequest} from './seleccionar/TenantSeleccionadoRequest';
-import {TenantDisponibleResponse} from './models/tenant-disponible-response';
+import { TenantSeleccionadoRequest } from './seleccionar/TenantSeleccionadoRequest';
+import { TenantDisponibleResponse } from './models/tenant-disponible-response';
+import { UsuarioSesion } from './models/usuario-sesion';
 
 @Injectable({
   providedIn: 'root',
@@ -27,10 +28,6 @@ export class Auth {
     );
   }
 
-  // =========================
-  // JWT
-  // =========================
-
   guardarToken(token: string): void {
     localStorage.setItem(
       'sce_token',
@@ -43,10 +40,6 @@ export class Auth {
       'sce_token'
     );
   }
-
-  // =========================
-  // CONTEXTO
-  // =========================
 
   guardarContexto(
     context: 'PLATFORM' | 'TENANT'
@@ -66,10 +59,6 @@ export class Auth {
     ) as 'PLATFORM' | 'TENANT' | null;
   }
 
-  // =========================
-  // SELECTION TOKEN
-  // =========================
-
   guardarSelectionToken(
     token: string
   ): void {
@@ -86,10 +75,6 @@ export class Auth {
       'sce_selection_token'
     );
   }
-
-  // =========================
-  // TENANTS
-  // =========================
 
   guardarTenantsDisponibles(
     tenants: TenantDisponibleResponse[]
@@ -127,32 +112,16 @@ export class Auth {
     );
   }
 
-  // =========================
-  // LOGOUT
-  // =========================
-
   cerrarSesion(): void {
 
-    localStorage.removeItem(
-      'sce_token'
-    );
+    localStorage.removeItem('sce_token');
 
-    sessionStorage.removeItem(
-      'sce_context'
-    );
+    sessionStorage.removeItem('sce_context');
+    sessionStorage.removeItem('sce_selection_token');
+    sessionStorage.removeItem('sce_available_tenants');
+    sessionStorage.removeItem('sce_usuario');
 
-    sessionStorage.removeItem(
-      'sce_selection_token'
-    );
-
-    sessionStorage.removeItem(
-      'sce_available_tenants'
-    );
   }
-
-  // =========================
-  // TENANT SELECTION
-  // =========================
 
   seleccionarTenant(
     request: TenantSeleccionadoRequest
@@ -164,14 +133,27 @@ export class Auth {
     );
   }
 
-  probarAutenticacion():
-    Observable<string> {
+  guardarUsuario(usuario: UsuarioSesion): void {
 
-    return this.http.get(
-      `${this.apiUrl}/prueba`,
-      {
-        responseType: 'text'
-      }
+    sessionStorage.setItem(
+      'sce_usuario',
+      JSON.stringify(usuario)
     );
+
   }
+
+  obtenerUsuario(): UsuarioSesion | null {
+
+    const data = sessionStorage.getItem(
+      'sce_usuario'
+    );
+
+    if (!data) {
+      return null;
+    }
+
+    return JSON.parse(data) as UsuarioSesion;
+  }
+
+
 }
